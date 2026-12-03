@@ -24,9 +24,16 @@ require("lazy").setup({
       build = ":TSUpdate",
       dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
       config = function()
+        -- Compile missing parsers only when a compiler is reachable. VS Code keeps the PATH it
+        -- was started with, so one launched before zig was installed would otherwise throw
+        -- "No C compiler found!" on every new filetype. Already-installed parsers still work.
+        local has_cc = false
+        for _, c in ipairs({ "cc", "gcc", "clang", "cl", "zig" }) do
+          if vim.fn.executable(c) == 1 then has_cc = true; break end
+        end
         require("nvim-treesitter.configs").setup({
-          ensure_installed = { "lua", "vim", "vimdoc", "bash", "markdown", "markdown_inline", "query" },
-          auto_install = true,
+          ensure_installed = has_cc and { "lua", "vim", "vimdoc", "bash", "markdown", "markdown_inline", "query" } or {},
+          auto_install = has_cc,
           highlight = { enable = false },
         })
       end,
