@@ -6,6 +6,7 @@
 # ~/.ssh/id_ed25519.pub exists (a missing include file is ignored by git).
 [include]
 	path = ~/.config/git/signing
+	path = ~/.config/delta/catppuccin.gitconfig
 	path = ~/.config/git/theme
 
 [init]
@@ -20,7 +21,8 @@
 [delta]
 	navigate = true
 	line-numbers = true
-	# dark/light + syntax theme come from ~/.config/git/theme (written by ~/.config/zsh/theme.zsh)
+	# Catppuccin flavour (features = catppuccin-mocha/latte) comes from ~/.config/git/theme,
+	# written by ~/.config/zsh/theme.zsh to follow the Windows app mode
 
 [merge]
 	conflictStyle = zdiff3

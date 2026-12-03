@@ -17,7 +17,7 @@ fi
     # write only when the content changes
     write() { [[ -f $1 && "$(<$1)" == "$2" ]] || { mkdir -p "${1:h}" && print -r -- "$2" > "$1" } }
 
-    # bat (and delta, via the syntax-theme below); the themes are installed by setup.sh
+    # bat; the themes are installed by setup.sh (delta uses them too, via the features below)
     export BAT_THEME="Catppuccin $flavour"
 
     # lazygit: base config + theme.yml
@@ -25,10 +25,10 @@ fi
     [[ -f $src ]] && write "$lg/theme.yml" "$(<$src)"
     export LG_CONFIG_FILE="$lg/config.yml,$lg/theme.yml"
 
-    # delta (git pager) includes ~/.config/git/theme
+    # delta (git pager): git config includes ~/.config/git/theme, which picks a flavour
+    # from ~/.config/delta/catppuccin.gitconfig (the catppuccin/delta port)
     write "$HOME/.config/git/theme" "[delta]
-	$mode = true
-	syntax-theme = Catppuccin $flavour"
+	features = catppuccin-${flavour:l}"
 
     # starship has no dark/light switch: render a copy with the matching palette
     if [[ -f $HOME/.config/starship.toml ]]; then

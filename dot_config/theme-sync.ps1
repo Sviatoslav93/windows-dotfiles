@@ -31,9 +31,9 @@ function Copy-Variant([string]$Dir, [string]$Ext) {
 Copy-Variant "$env:APPDATA\alacritty" 'toml'
 Copy-Variant "$env:LOCALAPPDATA\lazygit" 'yml'
 
-# delta (git pager) includes ~/.config/git/theme.
-$lightFlag = if ($Mode -eq 'light') { 'light = true' } else { 'dark = true' }
-Set-ContentIfChanged "$HOME\.config\git\theme" "[delta]`n`t$lightFlag`n`tsyntax-theme = Catppuccin $flavour`n"
+# delta (git pager): git config includes ~/.config/git/theme, which picks a flavour
+# from ~/.config/delta/catppuccin.gitconfig (the catppuccin/delta port).
+Set-ContentIfChanged "$HOME\.config\git\theme" "[delta]`n`tfeatures = catppuccin-$($flavour.ToLower())`n"
 
 # starship has no dark/light switch: render a copy of the config with the matching palette;
 # the profile points STARSHIP_CONFIG at it.
