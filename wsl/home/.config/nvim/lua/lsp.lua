@@ -12,6 +12,10 @@ end
 -- server binary isn't installed yet (install manually, same as EasyDotnet).
 if vim.fn.executable("lua-language-server") == 1 then
   vim.lsp.config("lua_ls", {
+    -- No nvim-lspconfig, so cmd/filetypes/root_markers must be given here.
+    cmd = { "lua-language-server" },
+    filetypes = { "lua" },
+    root_markers = { ".luarc.json", ".luarc.jsonc", ".stylua.toml", "stylua.toml", ".git" },
     capabilities = M.capabilities(),
     settings = {
       Lua = {
@@ -24,7 +28,12 @@ if vim.fn.executable("lua-language-server") == 1 then
 end
 
 if vim.fn.executable("bash-language-server") == 1 then
-  vim.lsp.config("bashls", { capabilities = M.capabilities() })
+  vim.lsp.config("bashls", {
+    cmd = { "bash-language-server", "start" },
+    filetypes = { "bash", "sh" },
+    root_markers = { ".git" },
+    capabilities = M.capabilities(),
+  })
   vim.lsp.enable("bashls")
 end
 
