@@ -184,5 +184,48 @@
             "yellow": "#C4B28A"
         }
     ],
-    "themes": []
+    "theme":
+    {
+        "dark": "Catppuccin Mocha",
+        "light": "Catppuccin Latte"
+    },
+    "themes":
+    [
+        {
+            "name": "Catppuccin Mocha",
+            "tab":
+            {
+                "background": "#1E1E2EFF",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#181825FF",
+                "unfocusedBackground": "#11111BFF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark"
+            }
+        },
+        {
+            "name": "Catppuccin Latte",
+            "tab":
+            {
+                "background": "#EFF1F5FF",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#E6E9EFFF",
+                "unfocusedBackground": "#DCE0E8FF"
+            },
+            "window":
+            {
+                "applicationTheme": "light"
+            }
+        }
+    ]
 }
