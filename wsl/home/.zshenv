@@ -6,8 +6,9 @@
 # Drop duplicate PATH entries (nested shells would otherwise keep prepending)
 typeset -U path
 
-# Personal bin, .NET global tools
-path=("$HOME/.local/bin" $path "$HOME/.dotnet/tools")
+# Personal bin, Rust (rustup/cargo), .NET global tools. Cargo is listed here
+# because setup.sh overwrites this file, dropping the line rustup adds.
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" $path "$HOME/.dotnet/tools")
 
 # Default nvm node on PATH without sourcing nvm.sh (~400ms). Without this,
 # node/npx only exist in interactive shells and npx-based MCP servers
