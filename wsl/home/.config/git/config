@@ -6,6 +6,7 @@
 # ~/.ssh/id_ed25519.pub exists (a missing include file is ignored by git).
 [include]
 	path = ~/.config/git/signing
+	path = ~/.config/git/theme
 
 [init]
 	defaultBranch = main
@@ -19,7 +20,7 @@
 [delta]
 	navigate = true
 	line-numbers = true
-	dark = true
+	# dark/light + syntax theme come from ~/.config/git/theme (written by ~/.config/zsh/theme.zsh)
 
 [merge]
 	conflictStyle = zdiff3

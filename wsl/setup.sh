@@ -56,6 +56,18 @@ fi
 echo '==> configs'
 cp -r "$here/home/." "$HOME/"
 
+# Catppuccin themes for bat and delta (apt's bat/delta don't bundle them; delta reads bat's cache)
+themes="$HOME/.config/bat/themes"
+if [ ! -f "$themes/Catppuccin Latte.tmTheme" ]; then
+  echo '==> catppuccin bat themes'
+  mkdir -p "$themes"
+  for f in Mocha Latte; do
+    curl -fsSL -o "$themes/Catppuccin $f.tmTheme" \
+      "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20$f.tmTheme"
+  done
+  bat cache --build >/dev/null
+fi
+
 # Git commit signing, only when an SSH key exists in WSL
 if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
   printf '[user]\n\tsigningkey = ~/.ssh/id_ed25519.pub\n[gpg]\n\tformat = ssh\n[commit]\n\tgpgsign = true\n[tag]\n\tgpgsign = true\n' \

@@ -1,23 +1,25 @@
-# GitHub Dark Default
+# Catppuccin Mocha
 gui:
   theme:
     activeBorderColor:
-      - "#58a6ff"
+      - "#89b4fa"
       - bold
     inactiveBorderColor:
-      - "#30363d"
+      - "#a6adc8"
     searchingActiveBorderColor:
-      - "#d29922"
+      - "#f9e2af"
       - bold
     optionsTextColor:
-      - "#39c5cf"
+      - "#89b4fa"
     selectedLineBgColor:
-      - "#1f3a5f"
+      - "#313244"
     cherryPickedCommitBgColor:
-      - "#21262d"
+      - "#45475a"
     cherryPickedCommitFgColor:
-      - "#d2a8ff"
+      - "#89b4fa"
     unstagedChangesColor:
-      - "#ff7b72"
+      - "#f38ba8"
     defaultFgColor:
-      - "#e6edf3"
+      - "#cdd6f4"
+  authorColors:
+    "*": "#b4befe"

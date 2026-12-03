@@ -1,4 +1,6 @@
-theme "kanagawa"
+// Built-in Catppuccin themes; zellij picks one from the host terminal's palette (dark/light).
+theme_dark "catppuccin-mocha"
+theme_light "catppuccin-latte"
 default_layout "compact"
 on_force_close "quit"
 

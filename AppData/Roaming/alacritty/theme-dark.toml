@@ -1,32 +1,38 @@
-# GitHub Dark Default
+# Catppuccin Mocha
 [colors.primary]
-foreground = "#e6edf3"
-background = "#0d1117"
+foreground = "#cdd6f4"
+background = "#1e1e2e"
+dim_foreground = "#7f849c"
+bright_foreground = "#cdd6f4"
 
 [colors.cursor]
-text = "#0d1117"
-cursor = "#2f81f7"
+text = "#1e1e2e"
+cursor = "#f5e0dc"
+
+[colors.vi_mode_cursor]
+text = "#1e1e2e"
+cursor = "#b4befe"
 
 [colors.selection]
-text = "CellForeground"
-background = "#264f78"
+text = "#1e1e2e"
+background = "#f5e0dc"
 
 [colors.normal]
-black = "#484f58"
-red = "#ff7b72"
-green = "#3fb950"
-yellow = "#d29922"
-blue = "#58a6ff"
-magenta = "#bc8cff"
-cyan = "#39c5cf"
-white = "#b1bac4"
+black = "#45475a"
+red = "#f38ba8"
+green = "#a6e3a1"
+yellow = "#f9e2af"
+blue = "#89b4fa"
+magenta = "#f5c2e7"
+cyan = "#94e2d5"
+white = "#bac2de"
 
 [colors.bright]
-black = "#6e7681"
-red = "#ffa198"
-green = "#56d364"
-yellow = "#e3b341"
-blue = "#79c0ff"
-magenta = "#d2a8ff"
-cyan = "#56d4dd"
-white = "#ffffff"
+black = "#585b70"
+red = "#f37799"
+green = "#89d88b"
+yellow = "#ebd391"
+blue = "#74a8fc"
+magenta = "#f2aede"
+cyan = "#6bd7ca"
+white = "#a6adc8"

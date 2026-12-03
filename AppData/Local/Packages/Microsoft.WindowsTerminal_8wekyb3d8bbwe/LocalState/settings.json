@@ -46,8 +46,8 @@
         {
             "colorScheme":
             {
-                "dark": "GitHub Dark Default",
-                "light": "GitHub Light Default"
+                "dark": "Catppuccin Mocha",
+                "light": "Catppuccin Latte"
             },
             "cursorShape": "bar",
             "font":
@@ -95,8 +95,8 @@
             {
                 "colorScheme":
                 {
-                    "dark": "GitHub Dark Default",
-                    "light": "GitHub Light Default"
+                    "dark": "Catppuccin Mocha",
+                    "light": "Catppuccin Latte"
                 },
                 "cursorShape": "bar",
                 "font":
@@ -115,50 +115,50 @@
     "schemes":
     [
         {
-            "background": "#0D1117",
-            "black": "#484F58",
-            "blue": "#58A6FF",
-            "brightBlack": "#6E7681",
-            "brightBlue": "#79C0FF",
-            "brightCyan": "#56D4DD",
-            "brightGreen": "#56D364",
-            "brightPurple": "#D2A8FF",
-            "brightRed": "#FFA198",
-            "brightWhite": "#FFFFFF",
-            "brightYellow": "#E3B341",
-            "cursorColor": "#2F81F7",
-            "cyan": "#39C5CF",
-            "foreground": "#E6EDF3",
-            "green": "#3FB950",
-            "name": "GitHub Dark Default",
-            "purple": "#BC8CFF",
-            "red": "#FF7B72",
-            "selectionBackground": "#264F78",
-            "white": "#B1BAC4",
-            "yellow": "#D29922"
+            "background": "#1E1E2E",
+            "black": "#45475A",
+            "blue": "#89B4FA",
+            "brightBlack": "#585B70",
+            "brightBlue": "#74A8FC",
+            "brightCyan": "#6BD7CA",
+            "brightGreen": "#89D88B",
+            "brightPurple": "#F2AEDE",
+            "brightRed": "#F37799",
+            "brightWhite": "#A6ADC8",
+            "brightYellow": "#EBD391",
+            "cursorColor": "#F5E0DC",
+            "cyan": "#94E2D5",
+            "foreground": "#CDD6F4",
+            "green": "#A6E3A1",
+            "name": "Catppuccin Mocha",
+            "purple": "#F5C2E7",
+            "red": "#F38BA8",
+            "selectionBackground": "#585B70",
+            "white": "#BAC2DE",
+            "yellow": "#F9E2AF"
         },
         {
-            "background": "#FFFFFF",
-            "black": "#24292F",
-            "blue": "#0969DA",
-            "brightBlack": "#57606A",
-            "brightBlue": "#218BFF",
-            "brightCyan": "#3192AA",
-            "brightGreen": "#1A7F37",
-            "brightPurple": "#A475F9",
-            "brightRed": "#A40E26",
-            "brightWhite": "#8C959F",
-            "brightYellow": "#633C01",
-            "cursorColor": "#0969DA",
-            "cyan": "#1B7C83",
-            "foreground": "#1F2328",
-            "green": "#116329",
-            "name": "GitHub Light Default",
-            "purple": "#8250DF",
-            "red": "#CF222E",
-            "selectionBackground": "#B6E3FF",
-            "white": "#6E7781",
-            "yellow": "#4D2D00"
+            "background": "#EFF1F5",
+            "black": "#5C5F77",
+            "blue": "#1E66F5",
+            "brightBlack": "#6C6F85",
+            "brightBlue": "#456EFF",
+            "brightCyan": "#2D9FA8",
+            "brightGreen": "#49AF3D",
+            "brightPurple": "#FE85D8",
+            "brightRed": "#DE293E",
+            "brightWhite": "#BCC0CC",
+            "brightYellow": "#EEA02D",
+            "cursorColor": "#DC8A78",
+            "cyan": "#179299",
+            "foreground": "#4C4F69",
+            "green": "#40A02B",
+            "name": "Catppuccin Latte",
+            "purple": "#EA76CB",
+            "red": "#D20F39",
+            "selectionBackground": "#ACB0BE",
+            "white": "#ACB0BE",
+            "yellow": "#DF8E1D"
         },
         {
             "background": "#181616",

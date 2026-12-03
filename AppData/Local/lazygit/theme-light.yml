@@ -1,23 +1,25 @@
-# GitHub Light Default
+# Catppuccin Latte
 gui:
   theme:
     activeBorderColor:
-      - "#0969da"
+      - "#1e66f5"
       - bold
     inactiveBorderColor:
-      - "#d0d7de"
+      - "#6c6f85"
     searchingActiveBorderColor:
-      - "#9a6700"
+      - "#df8e1d"
       - bold
     optionsTextColor:
-      - "#1b7c83"
+      - "#1e66f5"
     selectedLineBgColor:
-      - "#ddf4ff"
+      - "#ccd0da"
     cherryPickedCommitBgColor:
-      - "#eaeef2"
+      - "#bcc0cc"
     cherryPickedCommitFgColor:
-      - "#8250df"
+      - "#1e66f5"
     unstagedChangesColor:
-      - "#cf222e"
+      - "#d20f39"
     defaultFgColor:
-      - "#1f2328"
+      - "#4c4f69"
+  authorColors:
+    "*": "#7287fd"

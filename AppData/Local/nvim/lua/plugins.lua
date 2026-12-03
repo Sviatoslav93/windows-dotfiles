@@ -12,15 +12,18 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup({
-  -- GitHub Dark Default theme (load before other UI plugins).
+  -- Catppuccin: Mocha on a dark terminal, Latte on a light one (load before other UI plugins).
   {
-    "projekt0n/github-nvim-theme",
-    name = "github-theme",
+    "catppuccin/nvim",
+    name = "catppuccin",
     lazy = false,
     priority = 1000,
     config = function()
-      require("github-theme").setup({})
-      vim.cmd.colorscheme("github_dark_default")
+      require("catppuccin").setup({
+        flavour = "auto", -- follows 'background', which nvim detects from the terminal
+        background = { dark = "mocha", light = "latte" },
+      })
+      vim.cmd.colorscheme("catppuccin")
     end,
   },
   -- Lua helper library used by many plugins.

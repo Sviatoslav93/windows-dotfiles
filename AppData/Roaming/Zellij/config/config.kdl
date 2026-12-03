@@ -1,36 +1,8 @@
-// Follows the host terminal's palette (dark/light), which follows the Windows app mode.
-theme_dark "github-dark-default"
-theme_light "github-light-default"
+// Built-in Catppuccin themes; zellij picks one from the host terminal's palette (dark/light).
+theme_dark "catppuccin-mocha"
+theme_light "catppuccin-latte"
 default_shell "pwsh"
 
-themes {
-    github-dark-default {
-        fg "#e6edf3"
-        bg "#30363d"
-        black "#0d1117"
-        red "#ff7b72"
-        green "#3fb950"
-        yellow "#d29922"
-        blue "#58a6ff"
-        magenta "#bc8cff"
-        cyan "#39c5cf"
-        white "#b1bac4"
-        orange "#ffa657"
-    }
-    github-light-default {
-        fg "#1f2328"
-        bg "#d0d7de"
-        black "#ffffff"
-        red "#cf222e"
-        green "#1a7f37"
-        yellow "#9a6700"
-        blue "#0969da"
-        magenta "#8250df"
-        cyan "#1b7c83"
-        white "#6e7781"
-        orange "#bc4c00"
-    }
-}
 default_layout "compact"
 on_force_close "quit"
 

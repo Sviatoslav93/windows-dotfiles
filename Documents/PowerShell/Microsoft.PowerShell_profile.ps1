@@ -6,8 +6,12 @@ function Test-Cmd([string]$Name) { [bool](Get-Command $Name -ErrorAction Silentl
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 $env:LESS = '-R'
-# lazygit: base config + theme.yml (dark/light copy kept current by theme-sync)
-$env:LG_CONFIG_FILE = "$env:LOCALAPPDATAazygitnfig.yml,$env:LOCALAPPDATAazygit	heme.yml"
+# Catppuccin Mocha (dark) / Latte (light), following the Windows app mode: theme-sync copies
+# the matching variant into the files lazygit, Alacritty, delta and starship read.
+$ThemeMode = if (Test-Path "$HOME\.config\theme-sync.ps1") { & "$HOME\.config\theme-sync.ps1" } else { 'dark' }
+$env:BAT_THEME = if ($ThemeMode -eq 'light') { 'Catppuccin Latte' } else { 'Catppuccin Mocha' }
+$env:LG_CONFIG_FILE = "$env:LOCALAPPDATA\lazygit\config.yml,$env:LOCALAPPDATA\lazygit\theme.yml"
+if (Test-Path "$HOME\.cache\starship\starship.toml") { $env:STARSHIP_CONFIG = "$HOME\.cache\starship\starship.toml" }
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 # --- PSReadLine --------------------------------------------------------------

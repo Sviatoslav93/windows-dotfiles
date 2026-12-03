@@ -20,7 +20,7 @@ $dotnet\
 $line_break\
 $character"""
 
-palette = 'github_dark'
+palette = 'catppuccin_mocha'
 
 [profiles]
 transient = ""

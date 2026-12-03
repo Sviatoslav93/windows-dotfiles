@@ -32,7 +32,7 @@ wsl -d Ubuntu -- bash /mnt/d/windows-dotfiles/wsl/setup.sh   # (re)apply the WSL
 - Not managed by chezmoi. `wsl/setup.sh` installs tools (apt + GitHub release binaries into `~/.local/bin`, antidote for zsh plugins, Neovim 0.11+ because the config uses `vim.lsp.config`) and then `cp -r wsl/home/. ~`. It is idempotent; re-run after editing anything in `wsl/home/`.
 - WSL commit signing is done differently from Windows: `setup.sh` writes `~/.config/git/signing` only if a key exists in WSL.
 - `.gitattributes` forces LF for `wsl/**`; keep it that way (bash/zsh break on CRLF). Windows-side files use mixed endings and git has `autocrlf = false`, so don't normalize line endings unintentionally.
-- The Windows and WSL copies of nvim, starship, lazygit, zellij and git configs are **independent copies that have diverged** (e.g. different colorschemes). Changing one does not change the other; ask before mirroring an edit across both. Both originate from the Linux dotfiles repo (github.com/Sviatoslav93/dotfiles).
+- The Windows and WSL copies of nvim, starship, lazygit, zellij and git configs are **independent copies that have diverged** (both now use Catppuccin Mocha/Latte, switched by `dot_config/theme-sync.ps1` on Windows and `wsl/home/.config/zsh/theme.zsh` in WSL, but other settings differ). Changing one does not change the other; ask before mirroring an edit across both. Both originate from the Linux dotfiles repo (github.com/Sviatoslav93/dotfiles).
 
 ## Neovim config structure
 
