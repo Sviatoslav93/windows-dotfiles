@@ -53,7 +53,7 @@
             },
             "historySize": 100000,
             "padding": "10",
-            "startingDirectory": "D:\\"
+            "startingDirectory": "%USERPROFILE%"
         },
         "list":
         [

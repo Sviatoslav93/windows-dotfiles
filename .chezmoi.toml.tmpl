@@ -1,4 +1,5 @@
-sourceDir = "D:/windows-dotfiles"
+# Wherever `chezmoi init --source <dir>` pointed (D:, E:, ... all work)
+sourceDir = {{ .chezmoi.sourceDir | replace "\\" "/" | quote }}
 
 [interpreters.ps1]
 command = "pwsh"

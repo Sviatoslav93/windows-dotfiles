@@ -1,4 +1,4 @@
-# PowerShell 7 profile (managed by chezmoi: edit in D:\windows-dotfiles, then `chezmoi apply`)
+# PowerShell 7 profile (managed by chezmoi: edit in the chezmoi source dir (`chezmoi cd`), then `chezmoi apply`)
 
 function Test-Cmd([string]$Name) { [bool](Get-Command $Name -ErrorAction SilentlyContinue) }
 
