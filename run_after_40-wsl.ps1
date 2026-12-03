@@ -15,6 +15,14 @@ if (-not $isAdmin) {
     exit 0
 }
 
+# The WSL package (Microsoft.WSL in winget/packages.json) needs admin to install, so the
+# winget step fails on it when apply runs unelevated; without it the inbox wsl.exe stub
+# refuses `--install`. Install it here, where we know we're elevated.
+if (-not (Get-AppxPackage MicrosoftCorporationII.WindowsSubsystemForLinux)) {
+    Write-Host 'WSL: installing the WSL package'
+    winget install --id Microsoft.WSL -e --accept-package-agreements --accept-source-agreements --disable-interactivity
+}
+
 Write-Host 'WSL: installing WSL 2 + Ubuntu'
 wsl.exe --install -d Ubuntu --no-launch
 if ($LASTEXITCODE -eq 0) {

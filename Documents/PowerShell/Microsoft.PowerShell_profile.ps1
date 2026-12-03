@@ -6,6 +6,8 @@ function Test-Cmd([string]$Name) { [bool](Get-Command $Name -ErrorAction Silentl
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 $env:LESS = '-R'
+# lazygit: base config + theme.yml (dark/light copy kept current by theme-sync)
+$env:LG_CONFIG_FILE = "$env:LOCALAPPDATAazygitnfig.yml,$env:LOCALAPPDATAazygit	heme.yml"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 # --- PSReadLine --------------------------------------------------------------

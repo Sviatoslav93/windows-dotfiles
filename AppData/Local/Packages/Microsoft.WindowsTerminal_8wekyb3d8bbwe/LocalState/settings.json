@@ -44,7 +44,11 @@
     {
         "defaults":
         {
-            "colorScheme": "GitHub Dark Default",
+            "colorScheme":
+            {
+                "dark": "GitHub Dark Default",
+                "light": "GitHub Light Default"
+            },
             "cursorShape": "bar",
             "font":
             {
@@ -87,6 +91,24 @@
                 "name": "Ubuntu",
                 "source": "Microsoft.WSL",
                 "startingDirectory": "~"
+            },
+            {
+                "colorScheme":
+                {
+                    "dark": "GitHub Dark Default",
+                    "light": "GitHub Light Default"
+                },
+                "cursorShape": "bar",
+                "font":
+                {
+                    "face": "JetBrainsMono Nerd Font Mono",
+                    "size": 12
+                },
+                "guid": "{5026cbe9-9047-5441-a8f1-4a229d325b44}",
+                "hidden": false,
+                "name": "Ubuntu",
+                "source": "Microsoft.WSL",
+                "startingDirectory": "~"
             }
         ]
     },
@@ -114,6 +136,29 @@
             "selectionBackground": "#264F78",
             "white": "#B1BAC4",
             "yellow": "#D29922"
+        },
+        {
+            "background": "#FFFFFF",
+            "black": "#24292F",
+            "blue": "#0969DA",
+            "brightBlack": "#57606A",
+            "brightBlue": "#218BFF",
+            "brightCyan": "#3192AA",
+            "brightGreen": "#1A7F37",
+            "brightPurple": "#A475F9",
+            "brightRed": "#A40E26",
+            "brightWhite": "#8C959F",
+            "brightYellow": "#633C01",
+            "cursorColor": "#0969DA",
+            "cyan": "#1B7C83",
+            "foreground": "#1F2328",
+            "green": "#116329",
+            "name": "GitHub Light Default",
+            "purple": "#8250DF",
+            "red": "#CF222E",
+            "selectionBackground": "#B6E3FF",
+            "white": "#6E7781",
+            "yellow": "#4D2D00"
         },
         {
             "background": "#181616",

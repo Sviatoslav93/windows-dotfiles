@@ -1,3 +1,6 @@
+# Colors live in theme-dark.yml / theme-light.yml; theme-sync copies the one matching the
+# Windows app mode to theme.yml, which LG_CONFIG_FILE (set in the PowerShell profile) merges in.
+# delta picks dark/light from ~/.config/git/theme, also written by theme-sync.
 gui:
   nerdFontsVersion: "3"
   showFileTree: true
@@ -6,31 +9,10 @@ gui:
   showCommandLog: false
   showIcons: true
   border: rounded
-  theme:
-    activeBorderColor:
-      - "#58a6ff"
-      - bold
-    inactiveBorderColor:
-      - "#30363d"
-    searchingActiveBorderColor:
-      - "#d29922"
-      - bold
-    optionsTextColor:
-      - "#39c5cf"
-    selectedLineBgColor:
-      - "#1f3a5f"
-    cherryPickedCommitBgColor:
-      - "#21262d"
-    cherryPickedCommitFgColor:
-      - "#d2a8ff"
-    unstagedChangesColor:
-      - "#ff7b72"
-    defaultFgColor:
-      - "#e6edf3"
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --dark --paging=never
+      command: delta --paging=never
 os:
   editPreset: nvim
 refresher:
