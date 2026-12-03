@@ -37,6 +37,22 @@ if vim.fn.executable("bash-language-server") == 1 then
   vim.lsp.enable("bashls")
 end
 
+-- From `rustup component add rust-analyzer` (lands in ~/.cargo/bin).
+if vim.fn.executable("rust-analyzer") == 1 then
+  vim.lsp.config("rust_analyzer", {
+    cmd = { "rust-analyzer" },
+    filetypes = { "rust" },
+    root_markers = { "Cargo.toml", "rust-project.json", ".git" },
+    capabilities = M.capabilities(),
+    settings = {
+      ["rust-analyzer"] = {
+        check = { command = "clippy" },
+      },
+    },
+  })
+  vim.lsp.enable("rust_analyzer")
+end
+
 vim.diagnostic.config({
   virtual_text = { spacing = 4 },
   signs = true,
