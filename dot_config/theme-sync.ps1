@@ -31,6 +31,12 @@ function Copy-Variant([string]$Dir, [string]$Ext) {
 Copy-Variant "$env:APPDATA\alacritty" 'toml'
 Copy-Variant "$env:LOCALAPPDATA\lazygit" 'yml'
 
+# yazi: point theme.toml at the matching flavor (installed into flavors/ by
+# run_after_45-yazi-flavors). dark and light get the same flavor so yazi doesn't rely on
+# detecting the terminal background.
+$yazi = "catppuccin-$($flavour.ToLower())"
+Set-ContentIfChanged "$env:APPDATA\yazi\config\theme.toml" "[flavor]`ndark = `"$yazi`"`nlight = `"$yazi`"`n"
+
 # delta (git pager): git config includes ~/.config/git/theme, which picks a flavour
 # from ~/.config/delta/catppuccin.gitconfig (the catppuccin/delta port).
 Set-ContentIfChanged "$HOME\.config\git\theme" "[delta]`n`tfeatures = catppuccin-$($flavour.ToLower())`n"

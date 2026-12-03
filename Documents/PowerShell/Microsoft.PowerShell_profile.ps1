@@ -76,3 +76,17 @@ try {
 
 if (Test-Cmd starship) { Invoke-Expression (& starship init powershell | Out-String) }
 if (Test-Cmd zoxide) { Invoke-Expression (& { (zoxide init powershell | Out-String) }) }
+
+# yazi: `y` opens it and cds to the directory you quit from (q; Q quits without cd).
+# yazi needs `file` for mime types; Git for Windows ships one.
+$gitFile = 'C:\Program Files\Git\usr\bin\file.exe'
+if (Test-Path $gitFile) { $env:YAZI_FILE_ONE = $gitFile }
+function y {
+    $tmp = (New-TemporaryFile).FullName
+    yazi @args --cwd-file="$tmp"
+    $cwd = Get-Content -Path $tmp -Encoding UTF8
+    if (-not [String]::IsNullOrEmpty($cwd) -and $cwd -ne $PWD.Path) {
+        Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+    }
+    Remove-Item -Path $tmp
+}

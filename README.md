@@ -15,6 +15,7 @@ Linux dotfiles (github.com/Sviatoslav93/dotfiles); the starship, git and Alacrit
 | Neovim | `AppData/Local/nvim/` | `%LOCALAPPDATA%\nvim\` |
 | Zellij | `AppData/Roaming/Zellij/config/` | `%APPDATA%\Zellij\config\` |
 | lazygit | `AppData/Local/lazygit/config.yml` | `%LOCALAPPDATA%\lazygit\` |
+| yazi | flavors via `run_after_45-yazi-flavors.ps1`; `theme.toml` written by theme-sync | `%APPDATA%\yazi\config\` |
 | Claude Code | `dot_claude/settings.json` | `~/.claude/settings.json` |
 | Apps | `winget/packages.json` | installed by `run_onchange_before_10-winget.ps1.tmpl` |
 | Windows settings | `run_onchange_after_30-windows-settings.ps1` | Explorer options, Developer Mode |
@@ -24,7 +25,7 @@ Linux dotfiles (github.com/Sviatoslav93/dotfiles); the starship, git and Alacrit
 
 nvim is the default editor (`$EDITOR`, git). Plugins install on first launch (lazy.nvim); treesitter
 parsers are compiled with zig. Zellij starts locked: `Ctrl g` unlocks it, and `zellij --layout agent`
-opens Claude next to lazygit and a shell.
+opens Claude next to lazygit and a shell. `y` opens yazi and cds to wherever you quit it.
 
 Git commit signing is turned on automatically once `~/.ssh/id_ed25519.pub` exists (run `chezmoi apply` after creating the key).
 
@@ -54,7 +55,7 @@ wsl -d Ubuntu -- bash /mnt/d/windows-dotfiles/wsl/setup.sh
 
 `wsl/home/` holds a WSL-only copy of a few configs from the Linux dotfiles
 (github.com/Sviatoslav93/dotfiles): git, zsh, starship, nvim, lazygit and zellij. `setup.sh` installs
-the tools they need (zsh plugins via antidote, Neovim 0.11+, lazygit, zellij, starship, fzf, ripgrep,
+the tools they need (zsh plugins via antidote, Neovim 0.11+, lazygit, zellij, yazi, starship, fzf, ripgrep,
 eza, zoxide, delta), copies the configs into `~`, and makes zsh the default shell. Re-run it after
 editing anything in `wsl/home/`. Commit signing in WSL turns on only if `~/.ssh/id_ed25519.pub` exists there.
 

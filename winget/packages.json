@@ -32,6 +32,7 @@
         { "PackageIdentifier": "Neovim.Neovim" },
         { "PackageIdentifier": "Zellij.Zellij" },
         { "PackageIdentifier": "JesseDuffield.lazygit" },
+        { "PackageIdentifier": "sxyazi.yazi" },
         { "PackageIdentifier": "LuaLS.lua-language-server" },
         { "PackageIdentifier": "zig.zig" },
         { "PackageIdentifier": "DEVCOM.JetBrainsMonoNerdFont" },

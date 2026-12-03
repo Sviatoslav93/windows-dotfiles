@@ -11,7 +11,7 @@ mkdir -p "$bin"
 echo '==> apt packages'
 sudo apt-get update -q
 sudo apt-get install -y -q \
-  zsh git curl unzip build-essential \
+  zsh git curl unzip file build-essential \
   fzf ripgrep fd-find bat eza zoxide git-delta
 
 # Ubuntu names these batcat / fdfind
@@ -44,6 +44,17 @@ gh_release lazygit \
 gh_release zellij \
   "https://github.com/zellij-org/zellij/releases/latest/download/zellij-${arch}-unknown-linux-musl.tar.gz" zellij
 
+# yazi + ya (released as a zip, so not via gh_release)
+if ! command -v yazi >/dev/null; then
+  echo '==> yazi'
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/yazi.zip" \
+    "https://github.com/sxyazi/yazi/releases/latest/download/yazi-${arch}-unknown-linux-musl.zip"
+  unzip -q "$tmp/yazi.zip" -d "$tmp"
+  install "$tmp/yazi-${arch}-unknown-linux-musl/yazi" "$tmp/yazi-${arch}-unknown-linux-musl/ya" "$bin/"
+  rm -rf "$tmp"
+fi
+
 if ! command -v starship >/dev/null; then
   echo '==> starship'
   curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b "$bin"
@@ -67,6 +78,14 @@ if [ ! -f "$themes/Catppuccin Latte.tmTheme" ]; then
   done
   bat cache --build >/dev/null
 fi
+
+# Catppuccin flavors for yazi; theme.zsh points ~/.config/yazi/theme.toml at one of them
+for f in catppuccin-mocha catppuccin-latte; do
+  if [ ! -d "$HOME/.config/yazi/flavors/$f.yazi" ]; then
+    echo "==> yazi flavor $f"
+    "$bin/ya" pkg add "yazi-rs/flavors:$f"
+  fi
+done
 
 # Git commit signing, only when an SSH key exists in WSL
 if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then

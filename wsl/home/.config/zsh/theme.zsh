@@ -1,6 +1,6 @@
 # Catppuccin Mocha (dark) / Latte (light), following the Windows app mode.
 # Mirrors ~/.config/theme-sync.ps1 on the Windows side: copies the matching variant into
-# the files lazygit, delta and starship read. Windows Terminal, zellij and nvim follow
+# the files lazygit, delta, yazi and starship read. Windows Terminal, zellij and nvim follow
 # the terminal on their own.
 
 THEME_MODE=dark
@@ -29,6 +29,12 @@ fi
     # from ~/.config/delta/catppuccin.gitconfig (the catppuccin/delta port)
     write "$HOME/.config/git/theme" "[delta]
 	features = catppuccin-${flavour:l}"
+
+    # yazi: flavors are installed by setup.sh; dark and light get the same one so yazi
+    # doesn't rely on detecting the terminal background
+    write "$HOME/.config/yazi/theme.toml" "[flavor]
+dark = \"catppuccin-${flavour:l}\"
+light = \"catppuccin-${flavour:l}\""
 
     # starship has no dark/light switch: render a copy with the matching palette
     if [[ -f $HOME/.config/starship.toml ]]; then
