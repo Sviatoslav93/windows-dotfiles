@@ -1,6 +1,7 @@
-// Built-in Catppuccin themes; zellij picks one from the host terminal's palette (dark/light).
-theme_dark "catppuccin-mocha"
-theme_light "catppuccin-latte"
+// sync-dark / sync-light are written into themes/ by ~/.config/zsh/theme.zsh from
+// themes-src/<theme>-<mode>.kdl; zellij picks one from the host terminal's palette (dark/light).
+theme_dark "sync-dark"
+theme_light "sync-light"
 default_layout "compact"
 on_force_close "quit"
 

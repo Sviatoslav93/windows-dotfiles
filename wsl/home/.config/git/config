@@ -7,6 +7,8 @@
 [include]
 	path = ~/.config/git/signing
 	path = ~/.config/delta/catppuccin.gitconfig
+	path = ~/.config/delta/rose-pine.gitconfig
+	path = ~/.config/delta/github.gitconfig
 	path = ~/.config/git/theme
 
 [init]
@@ -21,8 +23,8 @@
 [delta]
 	navigate = true
 	line-numbers = true
-	# Catppuccin flavour (features = catppuccin-mocha/latte) comes from ~/.config/git/theme,
-	# written by ~/.config/zsh/theme.zsh to follow the Windows app mode
+	# The theme's feature (catppuccin-mocha/latte, rose-pine/rose-pine-dawn, github-dark/light)
+	# and syntax-theme come from ~/.config/git/theme, written by ~/.config/zsh/theme.zsh
 
 [merge]
 	conflictStyle = zdiff3

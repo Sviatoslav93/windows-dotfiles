@@ -1,0 +1,39 @@
+# GitHub Dark Default / Light Default for delta, written from GitHub's Primer colours
+# (diff backgrounds are github.com's translucent diff colours blended onto the page background).
+# ~/.config/git/theme (written by theme-sync) picks one with `features = github-dark` / `github-light`.
+
+[delta "github-dark"]
+	dark = true
+	file-style = "#58a6ff" bold ul
+	file-decoration-style = "#30363d"
+	commit-decoration-style = "#30363d" bold box ul
+	hunk-header-decoration-style = "#30363d" box
+	hunk-header-style = line-number syntax bold
+	hunk-header-line-number-style = "#7d8590"
+	line-numbers-left-style = "#6e7681"
+	line-numbers-right-style = "#6e7681"
+	line-numbers-zero-style = "#6e7681"
+	line-numbers-minus-style = bold "#f85149"
+	line-numbers-plus-style = bold "#3fb950"
+	minus-style = syntax "#301b1e"
+	minus-emph-style = bold syntax "#6b2b2b"
+	plus-style = syntax "#12261e"
+	plus-emph-style = bold syntax "#1a4a29"
+
+[delta "github-light"]
+	light = true
+	file-style = "#0969da" bold ul
+	file-decoration-style = "#d0d7de"
+	commit-decoration-style = "#d0d7de" bold box ul
+	hunk-header-decoration-style = "#d0d7de" box
+	hunk-header-style = line-number syntax bold
+	hunk-header-line-number-style = "#656d76"
+	line-numbers-left-style = "#8c959f"
+	line-numbers-right-style = "#8c959f"
+	line-numbers-zero-style = "#8c959f"
+	line-numbers-minus-style = bold "#cf222e"
+	line-numbers-plus-style = bold "#1a7f37"
+	minus-style = syntax "#ffebe9"
+	minus-emph-style = bold syntax "#ffcecb"
+	plus-style = syntax "#dafbe1"
+	plus-emph-style = bold syntax "#abf2bc"

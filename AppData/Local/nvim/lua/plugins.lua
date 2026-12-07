@@ -11,8 +11,13 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Theme picked by theme-sync ($DOTFILES_THEME, see lua/theme.lua); all are installed so
+-- switching only needs a new nvim. The dark/light variant follows 'background', which nvim
+-- detects from the terminal.
+local theme = require("theme")
+
 require("lazy").setup({
-  -- Catppuccin: Mocha on a dark terminal, Latte on a light one (load before other UI plugins).
+  -- Colorschemes load before other UI plugins.
   {
     "catppuccin/nvim",
     name = "catppuccin",
@@ -20,10 +25,30 @@ require("lazy").setup({
     priority = 1000,
     config = function()
       require("catppuccin").setup({
-        flavour = "auto", -- follows 'background', which nvim detects from the terminal
+        flavour = "auto",
         background = { dark = "mocha", light = "latte" },
       })
-      vim.cmd.colorscheme("catppuccin")
+      if theme.name == "catppuccin" then vim.cmd.colorscheme(theme.scheme()) end
+    end,
+  },
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("rose-pine").setup({ variant = "auto", dark_variant = "main" })
+      if theme.name == "rose-pine" then vim.cmd.colorscheme(theme.scheme()) end
+    end,
+  },
+  {
+    "projekt0n/github-nvim-theme",
+    name = "github-theme",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("github-theme").setup({})
+      if theme.name == "github" then vim.cmd.colorscheme(theme.scheme()) end
     end,
   },
   -- Lua helper library used by many plugins.

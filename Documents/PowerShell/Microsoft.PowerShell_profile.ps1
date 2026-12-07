@@ -6,10 +6,11 @@ function Test-Cmd([string]$Name) { [bool](Get-Command $Name -ErrorAction Silentl
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 $env:LESS = '-R'
-# Catppuccin Mocha (dark) / Latte (light), following the Windows app mode: theme-sync copies
-# the matching variant into the files lazygit, Alacritty, delta and starship read.
-$ThemeMode = if (Test-Path "$HOME\.config\theme-sync.ps1") { & "$HOME\.config\theme-sync.ps1" } else { 'dark' }
-$env:BAT_THEME = if ($ThemeMode -eq 'light') { 'Catppuccin Latte' } else { 'Catppuccin Mocha' }
+# Theme (catppuccin | rose-pine | github) in the variant matching the Windows app mode: theme-sync
+# writes the files every themed app reads and sets BAT_THEME / DOTFILES_THEME.
+# Switch with `theme dark|light|toggle` or `theme catppuccin|rose-pine|github`; `theme` prints the current one.
+if (Test-Path "$HOME\.config\theme-sync.ps1") { $null = & "$HOME\.config\theme-sync.ps1" }
+function theme { & "$HOME\.config\theme-set.ps1" @args }
 $env:LG_CONFIG_FILE = "$env:LOCALAPPDATA\lazygit\config.yml,$env:LOCALAPPDATA\lazygit\theme.yml"
 if (Test-Path "$HOME\.cache\starship\starship.toml") { $env:STARSHIP_CONFIG = "$HOME\.cache\starship\starship.toml" }
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8

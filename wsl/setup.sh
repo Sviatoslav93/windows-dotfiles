@@ -67,24 +67,44 @@ fi
 echo '==> configs'
 cp -r "$here/home/." "$HOME/"
 
-# Catppuccin themes for bat and delta (apt's bat/delta don't bundle them; delta reads bat's cache)
+# Catppuccin and Rosé Pine themes for bat and delta (apt's bat/delta don't bundle them;
+# delta reads bat's cache). bat names a theme after its file.
 themes="$HOME/.config/bat/themes"
-if [ ! -f "$themes/Catppuccin Latte.tmTheme" ]; then
-  echo '==> catppuccin bat themes'
-  mkdir -p "$themes"
-  for f in Mocha Latte; do
-    curl -fsSL -o "$themes/Catppuccin $f.tmTheme" \
-      "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20$f.tmTheme"
-  done
-  bat cache --build >/dev/null
-fi
+rebuild=
+mkdir -p "$themes"
+for f in Mocha Latte; do
+  [ -f "$themes/Catppuccin $f.tmTheme" ] && continue
+  echo "==> bat theme Catppuccin $f"
+  curl -fsSL -o "$themes/Catppuccin $f.tmTheme" \
+    "https://raw.githubusercontent.com/catppuccin/bat/main/themes/Catppuccin%20$f.tmTheme"
+  rebuild=1
+done
+for f in rose-pine rose-pine-dawn; do
+  [ -f "$themes/$f.tmTheme" ] && continue
+  echo "==> bat theme $f"
+  curl -fsSL -o "$themes/$f.tmTheme" \
+    "https://raw.githubusercontent.com/rose-pine/tm-theme/main/dist/$f.tmTheme"
+  rebuild=1
+done
+[ -n "$rebuild" ] && bat cache --build >/dev/null
 
-# Catppuccin flavors for yazi; theme.zsh points ~/.config/yazi/theme.toml at one of them
+# Flavors for yazi; theme.zsh points ~/.config/yazi/theme.toml at one of them
 for f in catppuccin-mocha catppuccin-latte; do
   if [ ! -d "$HOME/.config/yazi/flavors/$f.yazi" ]; then
     echo "==> yazi flavor $f"
     "$bin/ya" pkg add "yazi-rs/flavors:$f"
   fi
+done
+# rose-pine/yazi keeps its flavors in a subfolder `ya pkg` can't address: download directly
+for f in rose-pine rose-pine-dawn; do
+  dir="$HOME/.config/yazi/flavors/$f.yazi"
+  [ -f "$dir/flavor.toml" ] && continue
+  echo "==> yazi flavor $f"
+  mkdir -p "$dir"
+  for file in flavor.toml tmtheme.xml; do
+    curl -fsSL -o "$dir/$file" \
+      "https://raw.githubusercontent.com/rose-pine/yazi/main/flavors/$f.yazi/$file"
+  done
 done
 
 # Git commit signing, only when an SSH key exists in WSL
