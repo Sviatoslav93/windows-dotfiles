@@ -2,7 +2,7 @@
 
 format = """
 [$directory]($directory_style)\
-([\\[$git_branch$git_status\\]](fg:peach) )\
+([\\[$git_branch$git_status\\]](bold fg:mauve) )\
 $c\
 $rust\
 $golang\
@@ -25,9 +25,9 @@ transient = ""
 rtransient = ""
 
 [directory]
-style = "fg:blue"
+style = "bold fg:lavender"
 format = '[\[ $path\]]($style) '
-truncation_length = 3
+truncation_length = 4
 truncation_symbol = "…/"
 
 [git_branch]
@@ -107,12 +107,13 @@ format = '[\[$symbol$version\]]($style) '
 
 [character]
 disabled = false
-success_symbol = '[\$](bold fg:mauve)'
-error_symbol = '[\$](bold fg:red)'
-vimcmd_symbol = '[\$](bold fg:mauve)'
-vimcmd_replace_one_symbol = '[\$](bold fg:mauve)'
-vimcmd_replace_symbol = '[\$](bold fg:mauve)'
-vimcmd_visual_symbol = '[\$](bold fg:mauve)'
+# cat-and-arrow prompt from https://github.com/catppuccin/starship
+success_symbol = '[[󰄛](green) ❯](peach)'
+error_symbol = '[[󰄛](red) ❯](peach)'
+vimcmd_symbol = '[󰄛 ❮](subtext1)'
+vimcmd_replace_one_symbol = '[󰄛 ❮](lavender)'
+vimcmd_replace_symbol = '[󰄛 ❮](lavender)'
+vimcmd_visual_symbol = '[󰄛 ❮](yellow)'
 
 [palettes.kanagawa]
 rosewater = "#c8c093"
