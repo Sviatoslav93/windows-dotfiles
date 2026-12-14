@@ -11,7 +11,7 @@
 #
 # Apps that switch dark/light on their own and only need their names rewritten here:
 # Windows Terminal (colorScheme/theme dark+light), Zellij (theme_dark/theme_light),
-# Neovim (picks the scheme from $env:DOTFILES_THEME, the variant from 'background').
+# Warp (selected_system_themes), Neovim (picks the scheme from $env:DOTFILES_THEME, the variant from 'background').
 param(
     [ValidateSet('auto', 'dark', 'light')][string]$Mode = 'auto',
     [ValidateSet('auto', 'catppuccin', 'rose-pine', 'github')][string]$Theme = 'auto'
@@ -188,6 +188,23 @@ if (Test-Path $happ) {
         herdr-app do app.theme "{`"name`":`"$($n.light)`"}" *> $null
         if ($LASTEXITCODE -eq 0) { Set-ContentIfChanged $stamp $want }
     }
+}
+
+# Warp: follows the Windows dark/light mode on its own (system_theme); rewrite the pair it
+# switches between to the theme files chezmoi installs into its themes folder. Warp reloads
+# settings.toml live. The file isn't tracked by chezmoi; Warp's own settings sync uploads it.
+$warp = "$env:LOCALAPPDATA\warp\Warp\config\settings.toml"
+if (Test-Path $warp) {
+    $pair = foreach ($m in 'dark', 'light') {
+        $file = "$env:APPDATA\warp\Warp\data\themes\$Theme-$m.yaml"
+        $name = if (Test-Path $file) { ((Select-String -Path $file -Pattern '^name:\s*(.+)$' | Select-Object -First 1).Matches.Groups[1].Value).Trim() }
+        "$m = { custom = { name = `"$name`", path = '$file' } }"
+    }
+    $line = "selected_system_themes = { $($pair -join ', ') }`n"
+    $toml = Get-Content $warp -Raw
+    # the key may be written inline or spread over several indented lines ending in "}"
+    $new = [regex]::Replace($toml, '(?ms)^selected_system_themes\s*=.*?(?=^[ \t]*\r?$|^\[|^\w+\s*=)', $line)
+    Set-ContentIfChanged $warp $new
 }
 
 # yazi: point theme.toml at the matching flavor (installed into flavors/ by

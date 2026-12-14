@@ -1,0 +1,26 @@
+# Rosé Pine Dawn, colours from https://github.com/rose-pine/alacritty (MIT)
+name: Rosé Pine Dawn
+accent: '#d7827e'
+cursor: '#cecacd'
+background: '#faf4ed'
+foreground: '#575279'
+details: lighter
+terminal_colors:
+  normal:
+    black: '#f2e9e1'
+    red: '#b4637a'
+    green: '#286983'
+    yellow: '#ea9d34'
+    blue: '#56949f'
+    magenta: '#907aa9'
+    cyan: '#d7827e'
+    white: '#575279'
+  bright:
+    black: '#9893a5'
+    red: '#b4637a'
+    green: '#286983'
+    yellow: '#ea9d34'
+    blue: '#56949f'
+    magenta: '#907aa9'
+    cyan: '#d7827e'
+    white: '#575279'
