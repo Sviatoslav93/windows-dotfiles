@@ -1,6 +1,12 @@
 // Place your key bindings in this file to override the defaults
 [
     {
+        // vscode-neovim sends ctrl+h to nvim in insert mode (backspace); use VS Code's find & replace instead
+        "key": "ctrl+h",
+        "command": "editor.action.startFindReplaceAction",
+        "when": "editorTextFocus && neovim.mode == insert"
+    },
+    {
         "key": "ctrl+alt+=",
         "command": "workbench.action.evenEditorWidths",
     },
