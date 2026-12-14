@@ -7,7 +7,7 @@ Linux dotfiles (github.com/Sviatoslav93/dotfiles); the starship, git and Alacrit
 
 | Config | Source (this repo) | Target |
 |---|---|---|
-| PowerShell 7 profile | `Documents/PowerShell/Microsoft.PowerShell_profile.ps1` | `$PROFILE` |
+| PowerShell 7 profile | `dot_config/powershell/Microsoft.PowerShell_profile.ps1` | `~/.config/powershell/`, loaded by a stub at `$PROFILE` (`run_after_25`) |
 | Starship | `dot_config/starship.toml` | `~/.config/starship.toml` |
 | Git | `dot_config/git/config.tmpl`, `ignore` | `~/.config/git/` |
 | Alacritty | `AppData/Roaming/alacritty/` | `%APPDATA%\alacritty\` |
