@@ -7,6 +7,12 @@
         "when": "editorTextFocus && neovim.mode == insert"
     },
     {
+        // vscode-neovim sends ctrl+b to nvim in normal mode (page up); toggle the sidebar like everywhere else
+        "key": "ctrl+b",
+        "command": "workbench.action.toggleSidebarVisibility",
+        "when": "editorTextFocus && neovim.mode == normal"
+    },
+    {
         "key": "ctrl+alt+=",
         "command": "workbench.action.evenEditorWidths",
     },
