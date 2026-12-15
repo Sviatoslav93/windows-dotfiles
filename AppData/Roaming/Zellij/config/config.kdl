@@ -217,3 +217,11 @@ keybinds clear-defaults=true {
         bind "Esc" { UndoRenamePane; SwitchToMode "pane"; }
     }
 }
+
+// Zellij's own terminal window (`zellij terminal`, the Start Menu shortcut); ignored
+// when zellij runs inside another terminal. 10 px matches Alacritty and Windows Terminal.
+terminal {
+    padding 10
+    // share the leftover pixels evenly instead of all at the right/bottom edge
+    padding_balance true
+}
