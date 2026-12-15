@@ -1,4 +1,4 @@
-# theme-sync: point every themed app at the current theme (catppuccin | rose-pine | github | kanagawa) in the
+# theme-sync: point every themed app at the current theme (catppuccin | rose-pine | github | kanagawa | vesper) in the
 # variant that matches the Windows app mode (dark/light). Prints "<theme> <mode>".
 #
 # State lives in HKCU so the WSL side (~/.config/zsh/theme.zsh) reads the same values:
@@ -14,7 +14,7 @@
 # Warp (selected_system_themes), Neovim (picks the scheme from $env:DOTFILES_THEME, the variant from 'background').
 param(
     [ValidateSet('auto', 'dark', 'light')][string]$Mode = 'auto',
-    [ValidateSet('auto', 'catppuccin', 'rose-pine', 'github', 'kanagawa')][string]$Theme = 'auto'
+    [ValidateSet('auto', 'catppuccin', 'rose-pine', 'github', 'kanagawa', 'vesper')][string]$Theme = 'auto'
 )
 
 # Names each app uses for a theme's dark / light variant.
@@ -37,6 +37,11 @@ $Themes = @{
     'kanagawa'   = @{
         dark  = @{ bat = 'kanagawa'; delta = 'kanagawa-wave'; yazi = 'kanagawa'; starship = 'kanagawa_wave'; wt = 'Kanagawa Wave' }
         light = @{ bat = 'kanagawa-lotus'; delta = 'kanagawa-lotus'; yazi = 'kanagawa-lotus'; starship = 'kanagawa_lotus'; wt = 'Kanagawa Lotus' }
+    }
+    # Vesper is dark-only: light mode is GitHub Light. No yazi flavor exists ('').
+    'vesper'     = @{
+        dark  = @{ bat = 'vesper'; delta = 'vesper'; yazi = ''; starship = 'vesper'; wt = 'Vesper' }
+        light = @{ bat = 'GitHub'; delta = 'github-light'; yazi = ''; starship = 'github_light'; wt = 'github-light' }
     }
 }
 
@@ -103,6 +108,8 @@ $FilesColors = @{
                       light = '#FFF6F8FA', '#f6f8fa', '#ffffff', '#f6f8fa' }
     'kanagawa'   = @{ dark  = '#FF16161D', '#1a1a22', '#1f1f28', '#1f1f28'   # sumiInk0/2/3/3
                       light = '#FFE4D794', '#e7dba0', '#f2ecbc', '#f2ecbc' }  # lotusWhite5/4/3/3
+    'vesper'     = @{ dark  = '#FF101010', '#101010', '#161616', '#161616'   # bg/bg/bgDark/bgDark
+                      light = '#FFF6F8FA', '#f6f8fa', '#ffffff', '#f6f8fa' }  # = github light
 }
 $files = "$env:LOCALAPPDATA\Packages\Files_1y0xx7n9077q4\LocalState\settings\user_settings.json"
 if (Test-Path $files) {
@@ -130,6 +137,7 @@ $HerdrNames = @{
     'rose-pine'  = @{ dark = 'rose-pine'; light = 'rose-pine-dawn' }
     'github'     = @{ dark = 'one-dark'; light = 'one-light' }
     'kanagawa'   = @{ dark = 'kanagawa'; light = 'kanagawa-lotus' }
+    'vesper'     = @{ dark = 'vesper'; light = 'one-light' }   # light: GitHub Light, as github
 }
 $HerdrCustom = @{
     'github' = @{
@@ -149,12 +157,14 @@ $HerdrCustom = @{
         }
     }
 }
+$HerdrCustom['vesper'] = @{ light = $HerdrCustom['github'].light }
 $herdr = "$env:APPDATA\herdr\config.toml"
 if (Test-Path $herdr) {
     $n = $HerdrNames[$Theme]
     $block = "[theme]`nname = `"$($n[$Mode])`"`nauto_switch = true`ndark_name = `"$($n.dark)`"`nlight_name = `"$($n.light)`"`n"
     if ($HerdrCustom.ContainsKey($Theme)) {
         foreach ($m in 'dark', 'light') {
+            if (-not $HerdrCustom[$Theme].ContainsKey($m)) { continue }
             $block += "`n[theme.custom.$m]`n"
             foreach ($e in $HerdrCustom[$Theme][$m].GetEnumerator()) { $block += "$($e.Key) = `"$($e.Value)`"`n" }
         }
@@ -180,6 +190,7 @@ $HerdrApp = @{
     'rose-pine'  = @{ dark = 'rose-pine'; light = 'rose-pine-dawn' }
     'github'     = @{ dark = 'github-dark'; light = 'github-light' }
     'kanagawa'   = @{ dark = 'kanagawa-wave'; light = 'kanagawa-lotus' }
+    'vesper'     = @{ dark = 'vesper'; light = 'github-light' }
 }
 $happ = "$HOME\.config\herdr-app\settings.json"
 if (Test-Path $happ) {
@@ -206,7 +217,7 @@ $warp = "$env:LOCALAPPDATA\warp\Warp\config\settings.toml"
 if (Test-Path $warp) {
     $pair = foreach ($m in 'dark', 'light') {
         $file = "$env:APPDATA\warp\Warp\data\themes\$Theme-$m.yaml"
-        $name = if (Test-Path $file) { ((Select-String -Path $file -Pattern '^name:\s*(.+)$' | Select-Object -First 1).Matches.Groups[1].Value).Trim() }
+        $name = if (Test-Path $file) { ((Select-String -Path $file -Pattern '^name:\s*["'']?(.+?)["'']?\s*$' | Select-Object -First 1).Matches.Groups[1].Value).Trim() }
         "$m = { custom = { name = `"$name`", path = '$file' } }"
     }
     $line = "selected_system_themes = { $($pair -join ', ') }`n"
@@ -222,7 +233,7 @@ if (Test-Path $warp) {
 Set-ContentIfChanged "$env:APPDATA\yazi\config\theme.toml" "[flavor]`ndark = `"$($t.yazi)`"`nlight = `"$($t.yazi)`"`n"
 
 # delta (git pager): git config includes ~/.config/git/theme, which picks a feature from
-# ~/.config/delta/{catppuccin,rose-pine,github,kanagawa}.gitconfig and the bat theme for syntax.
+# ~/.config/delta/{catppuccin,rose-pine,github,kanagawa,vesper}.gitconfig and the bat theme for syntax.
 Set-ContentIfChanged "$HOME\.config\git\theme" "[delta]`n`tfeatures = $($t.delta)`n`tsyntax-theme = $($t.bat)`n"
 
 # starship has no dark/light switch: render a copy of the config with the matching palette;

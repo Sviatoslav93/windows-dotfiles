@@ -1,0 +1,22 @@
+# Vesper for delta, written from datsfilipe/vesper.nvim's palette (diff backgrounds are
+# its red/mint blended onto the #101010 background). Vesper has no light variant: in light
+# mode ~/.config/git/theme uses github-light instead.
+# ~/.config/git/theme (written by theme-sync) picks it with `features = vesper`.
+
+[delta "vesper"]
+	dark = true
+	file-style = "#ffc799" bold ul
+	file-decoration-style = "#343434"
+	commit-decoration-style = "#343434" bold box ul
+	hunk-header-decoration-style = "#343434" box
+	hunk-header-style = line-number syntax bold
+	hunk-header-line-number-style = "#65737e"
+	line-numbers-left-style = "#505050"
+	line-numbers-right-style = "#505050"
+	line-numbers-zero-style = "#505050"
+	line-numbers-minus-style = bold "#ff8080"
+	line-numbers-plus-style = bold "#99ffe4"
+	minus-style = syntax "#342121"
+	minus-emph-style = bold syntax "#583232"
+	plus-style = syntax "#253430"
+	plus-emph-style = bold syntax "#395850"

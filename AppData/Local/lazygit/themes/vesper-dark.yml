@@ -1,0 +1,25 @@
+# Vesper (colours from datsfilipe/vesper.nvim)
+gui:
+  theme:
+    activeBorderColor:
+      - "#ffc799"
+      - bold
+    inactiveBorderColor:
+      - "#505050"
+    searchingActiveBorderColor:
+      - "#99ffe4"
+      - bold
+    optionsTextColor:
+      - "#ffc799"
+    selectedLineBgColor:
+      - "#232323"
+    cherryPickedCommitBgColor:
+      - "#343434"
+    cherryPickedCommitFgColor:
+      - "#ffc799"
+    unstagedChangesColor:
+      - "#ff8080"
+    defaultFgColor:
+      - "#ffffff"
+  authorColors:
+    "*": "#99ffe4"

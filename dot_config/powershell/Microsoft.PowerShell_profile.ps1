@@ -6,9 +6,9 @@ function Test-Cmd([string]$Name) { [bool](Get-Command $Name -ErrorAction Silentl
 $env:EDITOR = 'nvim'
 $env:VISUAL = 'nvim'
 $env:LESS = '-R'
-# Theme (catppuccin | rose-pine | github | kanagawa) in the variant matching the Windows app mode: theme-sync
+# Theme (catppuccin | rose-pine | github | kanagawa | vesper) in the variant matching the Windows app mode: theme-sync
 # writes the files every themed app reads and sets BAT_THEME / DOTFILES_THEME.
-# Switch with `theme dark|light|toggle` or `theme catppuccin|rose-pine|github|kanagawa`; `theme` prints the current one.
+# Switch with `theme dark|light|toggle` or `theme catppuccin|rose-pine|github|kanagawa|vesper`; `theme` prints the current one.
 if (Test-Path "$HOME\.config\theme-sync.ps1") { $null = & "$HOME\.config\theme-sync.ps1" }
 function theme { & "$HOME\.config\theme-set.ps1" @args }
 $env:LG_CONFIG_FILE = "$env:LOCALAPPDATA\lazygit\config.yml,$env:LOCALAPPDATA\lazygit\theme.yml"

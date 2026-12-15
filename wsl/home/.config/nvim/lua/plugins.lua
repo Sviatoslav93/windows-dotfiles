@@ -61,6 +61,16 @@ require("lazy").setup({
       if theme.name == "kanagawa" then vim.cmd.colorscheme(theme.scheme()) end
     end,
   },
+  {
+    -- dark-only; in light mode theme.scheme() is github_light_default (github-theme above)
+    "datsfilipe/vesper.nvim",
+    name = "vesper",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      if theme.name == "vesper" then vim.cmd.colorscheme(theme.scheme()) end
+    end,
+  },
   -- Lua helper library used by many plugins.
   { "nvim-lua/plenary.nvim",       lazy = true },
   -- Filetype icons for UI plugins.

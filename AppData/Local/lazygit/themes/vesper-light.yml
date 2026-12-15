@@ -1,0 +1,25 @@
+# GitHub Light Default (Primer colours)
+gui:
+  theme:
+    activeBorderColor:
+      - "#0969da"
+      - bold
+    inactiveBorderColor:
+      - "#656d76"
+    searchingActiveBorderColor:
+      - "#9a6700"
+      - bold
+    optionsTextColor:
+      - "#0969da"
+    selectedLineBgColor:
+      - "#ddf4ff"
+    cherryPickedCommitBgColor:
+      - "#d0d7de"
+    cherryPickedCommitFgColor:
+      - "#0969da"
+    unstagedChangesColor:
+      - "#cf222e"
+    defaultFgColor:
+      - "#1f2328"
+  authorColors:
+    "*": "#8250df"

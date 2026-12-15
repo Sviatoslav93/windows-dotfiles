@@ -1,4 +1,4 @@
-# bat (and delta, which uses bat's themes): install the Rosé Pine and Kanagawa themes;
+# bat (and delta, which uses bat's themes): install the Rosé Pine, Kanagawa and Vesper themes;
 # Catppuccin ships with bat. Runs on every apply but does nothing once all are present. Skips quietly when
 # bat isn't on PATH yet (e.g. the apply that installed it): open a new shell and apply again.
 if (-not (Get-Command bat -ErrorAction SilentlyContinue)) {
@@ -14,6 +14,7 @@ $urls = [ordered]@{
     'rose-pine-dawn' = 'https://raw.githubusercontent.com/rose-pine/tm-theme/main/dist/rose-pine-dawn.tmTheme'
     'kanagawa'       = 'https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/tmTheme/kanagawa.tmTheme'
     'kanagawa-lotus' = 'https://raw.githubusercontent.com/muratoffalex/kanagawa-lotus.yazi/main/tmtheme.xml'
+    'vesper'         = 'https://raw.githubusercontent.com/adriandlam/vesper-bat/main/Vesper.tmTheme'
 }
 foreach ($t in $urls.Keys) {
     if (Test-Path "$themes\$t.tmTheme") { continue }
@@ -28,7 +29,7 @@ foreach ($t in $urls.Keys) {
 }
 # Rebuild after a download, and also when bat doesn't list them (its cache is dropped when a
 # bat upgrade makes it incompatible).
-if ($added -or -not (bat --list-themes 2>$null | Select-String -SimpleMatch 'kanagawa-lotus' -Quiet)) {
+if ($added -or -not (bat --list-themes 2>$null | Select-String -SimpleMatch 'vesper' -Quiet)) {
     bat cache --build | Out-Null
 }
 exit 0

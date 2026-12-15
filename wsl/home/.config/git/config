@@ -10,6 +10,7 @@
 	path = ~/.config/delta/rose-pine.gitconfig
 	path = ~/.config/delta/github.gitconfig
 	path = ~/.config/delta/kanagawa.gitconfig
+	path = ~/.config/delta/vesper.gitconfig
 	path = ~/.config/git/theme
 
 [init]
@@ -25,7 +26,7 @@
 	navigate = true
 	line-numbers = true
 	# The theme's feature (catppuccin-mocha/latte, rose-pine/rose-pine-dawn, github-dark/light,
-	# kanagawa-wave/lotus)
+	# kanagawa-wave/lotus, vesper)
 	# and syntax-theme come from ~/.config/git/theme, written by ~/.config/zsh/theme.zsh
 
 [merge]

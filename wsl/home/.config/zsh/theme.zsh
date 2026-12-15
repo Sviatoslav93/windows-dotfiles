@@ -1,4 +1,4 @@
-# Theme (catppuccin | rose-pine | github | kanagawa) in the dark/light variant matching the Windows app mode.
+# Theme (catppuccin | rose-pine | github | kanagawa | vesper) in the dark/light variant matching the Windows app mode.
 # Mirrors ~/.config/theme-sync.ps1 on the Windows side and reads the same state from the
 # Windows registry (via reg.exe), so both sides always match:
 #   mode : HKCU\...\Themes\Personalize\AppsUseLightTheme
@@ -6,7 +6,7 @@
 # Writes the files lazygit, delta, yazi, zellij and starship read, and exports BAT_THEME
 # and DOTFILES_THEME (nvim). Windows Terminal follows Windows on its own.
 #
-# `theme dark|light|toggle` / `theme catppuccin|rose-pine|github|kanagawa` changes it (on Windows too);
+# `theme dark|light|toggle` / `theme catppuccin|rose-pine|github|kanagawa|vesper` changes it (on Windows too);
 # `theme` prints the current one.
 
 _theme_sync() {
@@ -18,7 +18,7 @@ _theme_sync() {
         local out=$(reg.exe query 'HKCU\Software\dotfiles' /v Theme 2>/dev/null)
         local line=${(M)${(f)out}:#*REG_SZ*}
         local t=${${line##* }%$'\r'}
-        [[ $t == (catppuccin|rose-pine|github|kanagawa) ]] && theme=$t
+        [[ $t == (catppuccin|rose-pine|github|kanagawa|vesper) ]] && theme=$t
     fi
 
     # Names each app uses for the variant: bat, delta feature, yazi flavor, starship palette
@@ -34,12 +34,15 @@ _theme_sync() {
         github-light)     bat=GitHub          delta=github-light   yazi=               palette=github_light ;;
         kanagawa-dark)    bat=kanagawa        delta=kanagawa-wave  yazi=kanagawa       palette=kanagawa_wave ;;
         kanagawa-light)   bat=kanagawa-lotus  delta=kanagawa-lotus yazi=kanagawa-lotus palette=kanagawa_lotus ;;
+        # Vesper is dark-only: light mode is GitHub Light; no yazi flavor exists
+        vesper-dark)      bat=vesper          delta=vesper         yazi=               palette=vesper ;;
+        vesper-light)     bat=GitHub          delta=github-light   yazi=               palette=github_light ;;
     esac
 
     # write only when the content changes
     write() { [[ -f $1 && "$(<$1)" == "$2" ]] || { mkdir -p "${1:h}" && print -r -- "$2" > "$1" } }
 
-    # bat; the Rosé Pine and Kanagawa themes are installed by setup.sh (delta uses them too, see below)
+    # bat; the Rosé Pine, Kanagawa and Vesper themes are installed by setup.sh (delta uses them too, see below)
     export BAT_THEME=$bat DOTFILES_THEME=$theme
 
     # lazygit: base config + theme.yml
@@ -55,7 +58,7 @@ _theme_sync() {
     done
 
     # delta (git pager): git config includes ~/.config/git/theme, which picks a feature from
-    # ~/.config/delta/{catppuccin,rose-pine,github,kanagawa}.gitconfig and the bat theme for syntax
+    # ~/.config/delta/{catppuccin,rose-pine,github,kanagawa,vesper}.gitconfig and the bat theme for syntax
     write "$HOME/.config/git/theme" "[delta]
 	features = $delta
 	syntax-theme = $bat"

@@ -89,7 +89,8 @@ done
 # Kanagawa Wave from kanagawa.nvim; Lotus has no tmTheme of its own, so it comes from the
 # kanagawa-lotus yazi flavor
 for f in kanagawa=https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/tmTheme/kanagawa.tmTheme \
-         kanagawa-lotus=https://raw.githubusercontent.com/muratoffalex/kanagawa-lotus.yazi/main/tmtheme.xml; do
+         kanagawa-lotus=https://raw.githubusercontent.com/muratoffalex/kanagawa-lotus.yazi/main/tmtheme.xml \
+         vesper=https://raw.githubusercontent.com/adriandlam/vesper-bat/main/Vesper.tmTheme; do
   [ -f "$themes/${f%%=*}.tmTheme" ] && continue
   echo "==> bat theme ${f%%=*}"
   curl -fsSL -o "$themes/${f%%=*}.tmTheme" "${f#*=}"

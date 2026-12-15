@@ -1,0 +1,32 @@
+# Vesper, terminal colours from https://github.com/vladzima/vesper-theme (Apache-2.0)
+[colors.primary]
+background = "#101010"
+foreground = "#ffffff"
+
+[colors.cursor]
+text = "#101010"
+cursor = "#ffc799"
+
+[colors.selection]
+text = "CellForeground"
+background = "#343434"
+
+[colors.normal]
+black = "#101010"
+red = "#ff8080"
+green = "#99ffe4"
+yellow = "#ffc799"
+blue = "#a0a0a0"
+magenta = "#ff7300"
+cyan = "#99ffe4"
+white = "#ffffff"
+
+[colors.bright]
+black = "#505050"
+red = "#ff8080"
+green = "#99ffe4"
+yellow = "#ffcfa8"
+blue = "#a0a0a0"
+magenta = "#ff8080"
+cyan = "#99ffe4"
+white = "#ffffff"

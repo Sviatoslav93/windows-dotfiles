@@ -326,6 +326,29 @@
             "selectionBackground": "#B5CBD2",
             "white": "#545464",
             "yellow": "#77713F"
+        },
+        {
+            "background": "#101010",
+            "black": "#101010",
+            "blue": "#A0A0A0",
+            "brightBlack": "#505050",
+            "brightBlue": "#A0A0A0",
+            "brightCyan": "#99FFE4",
+            "brightGreen": "#99FFE4",
+            "brightPurple": "#FF8080",
+            "brightRed": "#FF8080",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#FFCFA8",
+            "cursorColor": "#FFC799",
+            "cyan": "#99FFE4",
+            "foreground": "#FFFFFF",
+            "green": "#99FFE4",
+            "name": "Vesper",
+            "purple": "#FF7300",
+            "red": "#FF8080",
+            "selectionBackground": "#343434",
+            "white": "#FFFFFF",
+            "yellow": "#FFC799"
         }
     ],
     "theme":
@@ -507,6 +530,24 @@
             "window":
             {
                 "applicationTheme": "light"
+            }
+        },
+        {
+            "name": "Vesper",
+            "tab":
+            {
+                "background": "#101010FF",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#161616FF",
+                "unfocusedBackground": "#101010FF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark"
             }
         }
     ]
