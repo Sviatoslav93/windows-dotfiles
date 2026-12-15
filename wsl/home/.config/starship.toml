@@ -1,31 +1,120 @@
-# Prompt from https://github.com/catppuccin/starship (MIT); upstream example config,
-# plus the palettes the `theme` command switches between (rose-pine/github/kanagawa reuse
-# Catppuccin's colour names so the modules below stay theme-neutral).
 "$schema" = 'https://starship.rs/config-schema.json'
 
-# Sets user-defined palette (theme-sync / theme.zsh rewrite this line)
+format = """
+[$directory]($directory_style)\
+([\\[$git_branch$git_status\\]](bold fg:mauve) )\
+$c\
+$rust\
+$golang\
+$nodejs\
+$bun\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$conda\
+$dotnet\
+$line_break\
+$character"""
+
 palette = 'catppuccin_mocha'
 
-# transient prompt: what a finished command line collapses to
 [profiles]
 transient = ""
 rtransient = ""
 
-# Starship modules
-[character]
-# Note the use of Catppuccin color 'peach'
-success_symbol = "[[󰄛](green) ❯](peach)"
-error_symbol = "[[󰄛](red) ❯](peach)"
-vimcmd_symbol = "[󰄛 ❮](subtext1)" # For use with zsh-vi-mode
+[directory]
+style = "bold fg:lavender"
+format = '[\[ $path\]]($style) '
+truncation_length = 4
+truncation_symbol = "…/"
 
 [git_branch]
-style = "bold mauve"
+symbol = ""
+format = '$symbol $branch'
 
-[directory]
-truncation_length = 4
-style = "bold lavender"
+[git_status]
+format = '( $all_status$ahead_behind)'
+conflicted = " "
+untracked = " "
+stashed = " "
+modified = " "
+staged = " "
+renamed = " "
+deleted = " "
 
-# Palette definitions
+[nodejs]
+symbol = "󰎙 "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[bun]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[c]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[rust]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[golang]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[php]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[java]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[kotlin]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[haskell]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[python]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[conda]
+symbol = " "
+style = "fg:sapphire"
+format = '[\[$symbol$environment\]]($style) '
+ignore_base = false
+
+[dotnet]
+symbol = " "
+style = "fg:green"
+format = '[\[$symbol$version\]]($style) '
+
+[character]
+disabled = false
+# cat-and-arrow prompt from https://github.com/catppuccin/starship
+success_symbol = '[[󰄛](green) ❯](peach)'
+error_symbol = '[[󰄛](red) ❯](peach)'
+vimcmd_symbol = '[󰄛 ❮](subtext1)'
+vimcmd_replace_one_symbol = '[󰄛 ❮](lavender)'
+vimcmd_replace_symbol = '[󰄛 ❮](lavender)'
+vimcmd_visual_symbol = '[󰄛 ❮](yellow)'
+
 [palettes.kanagawa]
 rosewater = "#c8c093"
 flamingo = "#c4746e"
