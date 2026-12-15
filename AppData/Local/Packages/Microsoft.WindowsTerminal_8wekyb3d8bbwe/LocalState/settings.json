@@ -18,12 +18,12 @@
     "keybindings":
     [
         {
-            "id": "Terminal.DuplicatePaneAuto",
-            "keys": "alt+shift+d"
-        },
-        {
             "id": "User.sendInput.ShiftEnter",
             "keys": "shift+enter"
+        },
+        {
+            "id": "Terminal.DuplicatePaneAuto",
+            "keys": "alt+shift+d"
         },
         {
             "id": "Terminal.CopyToClipboard",
@@ -109,34 +109,17 @@
                 "name": "Ubuntu",
                 "source": "Microsoft.WSL",
                 "startingDirectory": "~"
+            },
+            {
+                "guid": "{16208362-94fc-5b1f-a491-5b2624d5ab56}",
+                "hidden": true,
+                "name": "Visual Studio Debug Console",
+                "source": "VSDebugConsole"
             }
         ]
     },
     "schemes":
     [
-        {
-            "background": "#1E1E2E",
-            "black": "#45475A",
-            "blue": "#89B4FA",
-            "brightBlack": "#585B70",
-            "brightBlue": "#74A8FC",
-            "brightCyan": "#6BD7CA",
-            "brightGreen": "#89D88B",
-            "brightPurple": "#F2AEDE",
-            "brightRed": "#F37799",
-            "brightWhite": "#A6ADC8",
-            "brightYellow": "#EBD391",
-            "cursorColor": "#F5E0DC",
-            "cyan": "#94E2D5",
-            "foreground": "#CDD6F4",
-            "green": "#A6E3A1",
-            "name": "Catppuccin Mocha",
-            "purple": "#F5C2E7",
-            "red": "#F38BA8",
-            "selectionBackground": "#585B70",
-            "white": "#BAC2DE",
-            "yellow": "#F9E2AF"
-        },
         {
             "background": "#EFF1F5",
             "black": "#5C5F77",
@@ -161,6 +144,29 @@
             "yellow": "#DF8E1D"
         },
         {
+            "background": "#1E1E2E",
+            "black": "#45475A",
+            "blue": "#89B4FA",
+            "brightBlack": "#585B70",
+            "brightBlue": "#74A8FC",
+            "brightCyan": "#6BD7CA",
+            "brightGreen": "#89D88B",
+            "brightPurple": "#F2AEDE",
+            "brightRed": "#F37799",
+            "brightWhite": "#A6ADC8",
+            "brightYellow": "#EBD391",
+            "cursorColor": "#F5E0DC",
+            "cyan": "#94E2D5",
+            "foreground": "#CDD6F4",
+            "green": "#A6E3A1",
+            "name": "Catppuccin Mocha",
+            "purple": "#F5C2E7",
+            "red": "#F38BA8",
+            "selectionBackground": "#585B70",
+            "white": "#BAC2DE",
+            "yellow": "#F9E2AF"
+        },
+        {
             "background": "#181616",
             "black": "#0D0C0C",
             "blue": "#8BA4B0",
@@ -182,6 +188,52 @@
             "selectionBackground": "#2D4F67",
             "white": "#C8C093",
             "yellow": "#C4B28A"
+        },
+        {
+            "background": "#0D1117",
+            "black": "#484F58",
+            "blue": "#58A6FF",
+            "brightBlack": "#6E7681",
+            "brightBlue": "#79C0FF",
+            "brightCyan": "#56D4DD",
+            "brightGreen": "#56D364",
+            "brightPurple": "#D2A8FF",
+            "brightRed": "#FFA198",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#E3B341",
+            "cursorColor": "#E6EDF3",
+            "cyan": "#39C5CF",
+            "foreground": "#E6EDF3",
+            "green": "#3FB950",
+            "name": "github-dark",
+            "purple": "#BC8CFF",
+            "red": "#FF7B72",
+            "selectionBackground": "#1E4273",
+            "white": "#B1BAC4",
+            "yellow": "#D29922"
+        },
+        {
+            "background": "#FFFFFF",
+            "black": "#24292F",
+            "blue": "#0969DA",
+            "brightBlack": "#57606A",
+            "brightBlue": "#218BFF",
+            "brightCyan": "#3192AA",
+            "brightGreen": "#1A7F37",
+            "brightPurple": "#A475F9",
+            "brightRed": "#A40E26",
+            "brightWhite": "#8C959F",
+            "brightYellow": "#633C01",
+            "cursorColor": "#1F2328",
+            "cyan": "#1B7C83",
+            "foreground": "#1F2328",
+            "green": "#116329",
+            "name": "github-light",
+            "purple": "#8250DF",
+            "red": "#CF222E",
+            "selectionBackground": "#BBDFFF",
+            "white": "#6E7781",
+            "yellow": "#4D2D00"
         },
         {
             "background": "#191724",
@@ -230,50 +282,50 @@
             "yellow": "#EA9D34"
         },
         {
-            "background": "#0D1117",
-            "black": "#484F58",
-            "blue": "#58A6FF",
-            "brightBlack": "#6E7681",
-            "brightBlue": "#79C0FF",
-            "brightCyan": "#56D4DD",
-            "brightGreen": "#56D364",
-            "brightPurple": "#D2A8FF",
-            "brightRed": "#FFA198",
-            "brightWhite": "#FFFFFF",
-            "brightYellow": "#E3B341",
-            "cursorColor": "#E6EDF3",
-            "cyan": "#39C5CF",
-            "foreground": "#E6EDF3",
-            "green": "#3FB950",
-            "name": "github-dark",
-            "purple": "#BC8CFF",
-            "red": "#FF7B72",
-            "selectionBackground": "#1E4273",
-            "white": "#B1BAC4",
-            "yellow": "#D29922"
+            "background": "#1F1F28",
+            "black": "#090618",
+            "blue": "#7E9CD8",
+            "brightBlack": "#727169",
+            "brightBlue": "#7FB4CA",
+            "brightCyan": "#7AA89F",
+            "brightGreen": "#98BB6C",
+            "brightPurple": "#938AA9",
+            "brightRed": "#E82424",
+            "brightWhite": "#DCD7BA",
+            "brightYellow": "#E6C384",
+            "cursorColor": "#C8C093",
+            "cyan": "#6A9589",
+            "foreground": "#DCD7BA",
+            "green": "#76946A",
+            "name": "Kanagawa Wave",
+            "purple": "#957FB8",
+            "red": "#C34043",
+            "selectionBackground": "#2D4F67",
+            "white": "#C8C093",
+            "yellow": "#C0A36E"
         },
         {
-            "background": "#FFFFFF",
-            "black": "#24292F",
-            "blue": "#0969DA",
-            "brightBlack": "#57606A",
-            "brightBlue": "#218BFF",
-            "brightCyan": "#3192AA",
-            "brightGreen": "#1A7F37",
-            "brightPurple": "#A475F9",
-            "brightRed": "#A40E26",
-            "brightWhite": "#8C959F",
-            "brightYellow": "#633C01",
-            "cursorColor": "#1F2328",
-            "cyan": "#1B7C83",
-            "foreground": "#1F2328",
-            "green": "#116329",
-            "name": "github-light",
-            "purple": "#8250DF",
-            "red": "#CF222E",
-            "selectionBackground": "#BBDFFF",
-            "white": "#6E7781",
-            "yellow": "#4D2D00"
+            "background": "#F2ECBC",
+            "black": "#1F1F28",
+            "blue": "#4D699B",
+            "brightBlack": "#8A8980",
+            "brightBlue": "#6693BF",
+            "brightCyan": "#5E857A",
+            "brightGreen": "#6E915F",
+            "brightPurple": "#624C83",
+            "brightRed": "#D7474B",
+            "brightWhite": "#43436C",
+            "brightYellow": "#836F4A",
+            "cursorColor": "#C9CBD1",
+            "cyan": "#597B75",
+            "foreground": "#545464",
+            "green": "#6F894E",
+            "name": "Kanagawa Lotus",
+            "purple": "#B35B79",
+            "red": "#C84053",
+            "selectionBackground": "#B5CBD2",
+            "white": "#545464",
+            "yellow": "#77713F"
         }
     ],
     "theme":
@@ -284,28 +336,11 @@
     "themes":
     [
         {
-            "name": "Catppuccin Mocha",
-            "tab":
-            {
-                "background": "#1E1E2EFF",
-                "showCloseButton": "hover",
-                "unfocusedBackground": null
-            },
-            "tabRow":
-            {
-                "background": "#181825FF",
-                "unfocusedBackground": "#11111BFF"
-            },
-            "window":
-            {
-                "applicationTheme": "dark"
-            }
-        },
-        {
             "name": "Catppuccin Latte",
             "tab":
             {
                 "background": "#EFF1F5FF",
+                "iconStyle": "default",
                 "showCloseButton": "hover",
                 "unfocusedBackground": null
             },
@@ -316,43 +351,34 @@
             },
             "window":
             {
-                "applicationTheme": "light"
+                "applicationTheme": "light",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
             }
         },
         {
-            "name": "rose-pine",
+            "name": "Catppuccin Mocha",
             "tab":
             {
-                "background": "#191724FF",
+                "background": "#1E1E2EFF",
+                "iconStyle": "default",
                 "showCloseButton": "hover",
                 "unfocusedBackground": null
             },
             "tabRow":
             {
-                "background": "#26233AFF",
-                "unfocusedBackground": "#1F1D2EFF"
+                "background": "#181825FF",
+                "unfocusedBackground": "#11111BFF"
             },
             "window":
             {
-                "applicationTheme": "dark"
-            }
-        },
-        {
-            "name": "rose-pine-dawn",
-            "tab":
-            {
-                "background": "#FAF4EDFF",
-                "showCloseButton": "hover",
-                "unfocusedBackground": null
-            },
-            "tabRow":
-            {
-                "background": "#F2E9E1FF",
-                "unfocusedBackground": "#FFFAF3FF"
-            },
-            "window":
-            {
-                "applicationTheme": "light"
+                "applicationTheme": "dark",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
             }
         },
         {
@@ -360,6 +386,7 @@
             "tab":
             {
                 "background": "#0D1117FF",
+                "iconStyle": "default",
                 "showCloseButton": "hover",
                 "unfocusedBackground": null
             },
@@ -370,7 +397,11 @@
             },
             "window":
             {
-                "applicationTheme": "dark"
+                "applicationTheme": "dark",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
             }
         },
         {
@@ -378,6 +409,7 @@
             "tab":
             {
                 "background": "#FFFFFFFF",
+                "iconStyle": "default",
                 "showCloseButton": "hover",
                 "unfocusedBackground": null
             },
@@ -385,6 +417,92 @@
             {
                 "background": "#F6F8FAFF",
                 "unfocusedBackground": "#EAEEF2FF"
+            },
+            "window":
+            {
+                "applicationTheme": "light",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
+            }
+        },
+        {
+            "name": "rose-pine",
+            "tab":
+            {
+                "background": "#191724FF",
+                "iconStyle": "default",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#26233AFF",
+                "unfocusedBackground": "#1F1D2EFF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
+            }
+        },
+        {
+            "name": "rose-pine-dawn",
+            "tab":
+            {
+                "background": "#FAF4EDFF",
+                "iconStyle": "default",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#F2E9E1FF",
+                "unfocusedBackground": "#FFFAF3FF"
+            },
+            "window":
+            {
+                "applicationTheme": "light",
+                "experimental.rainbowFrame": false,
+                "frame": null,
+                "unfocusedFrame": null,
+                "useMica": false
+            }
+        },
+        {
+            "name": "Kanagawa Wave",
+            "tab":
+            {
+                "background": "#1F1F28FF",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#2A2A37FF",
+                "unfocusedBackground": "#16161DFF"
+            },
+            "window":
+            {
+                "applicationTheme": "dark"
+            }
+        },
+        {
+            "name": "Kanagawa Lotus",
+            "tab":
+            {
+                "background": "#F2ECBCFF",
+                "showCloseButton": "hover",
+                "unfocusedBackground": null
+            },
+            "tabRow":
+            {
+                "background": "#E5DDB0FF",
+                "unfocusedBackground": "#E7DBA0FF"
             },
             "window":
             {

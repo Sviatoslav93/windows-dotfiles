@@ -1,11 +1,12 @@
--- The theme picked by theme-sync / theme.zsh ($DOTFILES_THEME: catppuccin | rose-pine | github)
+-- The theme picked by theme-sync / theme.zsh ($DOTFILES_THEME: catppuccin | rose-pine | github | kanagawa)
 -- and the colorscheme name for the current 'background' (dark/light).
 local M = {}
 
 local env = vim.env.DOTFILES_THEME
-M.name = (env == "rose-pine" or env == "github") and env or "catppuccin"
+local known = { ["rose-pine"] = true, github = true, kanagawa = true }
+M.name = known[env] and env or "catppuccin"
 
--- catppuccin and rose-pine pick their variant from 'background' themselves;
+-- catppuccin, rose-pine and kanagawa pick their variant from 'background' themselves;
 -- github has a colorscheme per variant.
 function M.scheme()
   if M.name == "github" then

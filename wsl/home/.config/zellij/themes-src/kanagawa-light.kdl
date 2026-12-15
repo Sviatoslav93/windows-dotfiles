@@ -1,0 +1,121 @@
+// Kanagawa Lotus (colours from rebelot/kanagawa.nvim) in the layout of rose-pine/zellij
+themes {
+  kanagawa {
+    text_unselected {
+      base 84 84 100
+      background 229 221 176
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    text_selected {
+      base 84 84 100
+      background 201 203 209
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    ribbon_selected {
+      base 229 221 176
+      background 77 105 155
+      emphasis_0 119 113 63
+      emphasis_1 204 109 0
+      emphasis_2 98 76 131
+      emphasis_3 89 123 117
+    }
+    ribbon_unselected {
+      base 242 236 188
+      background 84 84 100
+      emphasis_0 119 113 63
+      emphasis_1 204 109 0
+      emphasis_2 98 76 131
+      emphasis_3 89 123 117
+    }
+    table_title {
+      base 77 105 155
+      background 0 0 0
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    table_cell_selected {
+      base 84 84 100
+      background 201 203 209
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    table_cell_unselected {
+      base 84 84 100
+      background 229 221 176
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    list_selected {
+      base 84 84 100
+      background 201 203 209
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    list_unselected {
+      base 84 84 100
+      background 229 221 176
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 77 105 155
+      emphasis_3 98 76 131
+    }
+    frame_selected {
+      base 77 105 155
+      background 0 0 0
+      emphasis_0 204 109 0
+      emphasis_1 89 123 117
+      emphasis_2 98 76 131
+      emphasis_3 0 0 0
+    }
+    frame_highlight {
+      base 204 109 0
+      background 0 0 0
+      emphasis_0 204 109 0
+      emphasis_1 204 109 0
+      emphasis_2 204 109 0
+      emphasis_3 204 109 0
+    }
+    exit_code_success {
+      base 77 105 155
+      background 0 0 0
+      emphasis_0 89 123 117
+      emphasis_1 229 221 176
+      emphasis_2 98 76 131
+      emphasis_3 77 105 155
+    }
+    exit_code_error {
+      base 200 64 83
+      background 0 0 0
+      emphasis_0 119 113 63
+      emphasis_1 0 0 0
+      emphasis_2 0 0 0
+      emphasis_3 0 0 0
+    }
+    multiplayer_user_colors {
+      player_1 98 76 131
+      player_2 77 105 155
+      player_3 204 109 0
+      player_4 119 113 63
+      player_5 89 123 117
+      player_6 200 64 83
+      player_7 0 0 0
+      player_8 0 0 0
+      player_9 0 0 0
+      player_10 0 0 0
+    }
+  }
+}

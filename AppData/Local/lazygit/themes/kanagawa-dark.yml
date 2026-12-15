@@ -1,0 +1,25 @@
+# Kanagawa Wave (colours from rebelot/kanagawa.nvim)
+gui:
+  theme:
+    activeBorderColor:
+      - "#7e9cd8"
+      - bold
+    inactiveBorderColor:
+      - "#54546d"
+    searchingActiveBorderColor:
+      - "#e6c384"
+      - bold
+    optionsTextColor:
+      - "#7e9cd8"
+    selectedLineBgColor:
+      - "#363646"
+    cherryPickedCommitBgColor:
+      - "#2d4f67"
+    cherryPickedCommitFgColor:
+      - "#7e9cd8"
+    unstagedChangesColor:
+      - "#e46876"
+    defaultFgColor:
+      - "#dcd7ba"
+  authorColors:
+    "*": "#957fb8"

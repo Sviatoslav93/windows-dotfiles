@@ -51,6 +51,16 @@ require("lazy").setup({
       if theme.name == "github" then vim.cmd.colorscheme(theme.scheme()) end
     end,
   },
+  {
+    "rebelot/kanagawa.nvim",
+    name = "kanagawa",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("kanagawa").setup({ background = { dark = "wave", light = "lotus" } })
+      if theme.name == "kanagawa" then vim.cmd.colorscheme(theme.scheme()) end
+    end,
+  },
   -- Lua helper library used by many plugins.
   { "nvim-lua/plenary.nvim",       lazy = true },
   -- Filetype icons for UI plugins.

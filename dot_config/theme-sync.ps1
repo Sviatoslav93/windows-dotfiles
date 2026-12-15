@@ -1,4 +1,4 @@
-# theme-sync: point every themed app at the current theme (catppuccin | rose-pine | github) in the
+# theme-sync: point every themed app at the current theme (catppuccin | rose-pine | github | kanagawa) in the
 # variant that matches the Windows app mode (dark/light). Prints "<theme> <mode>".
 #
 # State lives in HKCU so the WSL side (~/.config/zsh/theme.zsh) reads the same values:
@@ -14,7 +14,7 @@
 # Warp (selected_system_themes), Neovim (picks the scheme from $env:DOTFILES_THEME, the variant from 'background').
 param(
     [ValidateSet('auto', 'dark', 'light')][string]$Mode = 'auto',
-    [ValidateSet('auto', 'catppuccin', 'rose-pine', 'github')][string]$Theme = 'auto'
+    [ValidateSet('auto', 'catppuccin', 'rose-pine', 'github', 'kanagawa')][string]$Theme = 'auto'
 )
 
 # Names each app uses for a theme's dark / light variant.
@@ -32,6 +32,11 @@ $Themes = @{
     'github'     = @{
         dark  = @{ bat = 'Visual Studio Dark+'; delta = 'github-dark'; yazi = ''; starship = 'github_dark'; wt = 'github-dark' }
         light = @{ bat = 'GitHub'; delta = 'github-light'; yazi = ''; starship = 'github_light'; wt = 'github-light' }
+    }
+    # Kanagawa Wave / Lotus (Dragon, the third variant, isn't used)
+    'kanagawa'   = @{
+        dark  = @{ bat = 'kanagawa'; delta = 'kanagawa-wave'; yazi = 'kanagawa'; starship = 'kanagawa_wave'; wt = 'Kanagawa Wave' }
+        light = @{ bat = 'kanagawa-lotus'; delta = 'kanagawa-lotus'; yazi = 'kanagawa-lotus'; starship = 'kanagawa_lotus'; wt = 'Kanagawa Lotus' }
     }
 }
 
@@ -96,6 +101,8 @@ $FilesColors = @{
                       light = '#FFF2E9E1', '#faf4ed', '#fffaf3', '#faf4ed' }
     'github'     = @{ dark  = '#FF010409', '#010409', '#0d1117', '#161b22'   # inset/inset/default/subtle
                       light = '#FFF6F8FA', '#f6f8fa', '#ffffff', '#f6f8fa' }
+    'kanagawa'   = @{ dark  = '#FF16161D', '#1a1a22', '#1f1f28', '#1f1f28'   # sumiInk0/2/3/3
+                      light = '#FFE4D794', '#e7dba0', '#f2ecbc', '#f2ecbc' }  # lotusWhite5/4/3/3
 }
 $files = "$env:LOCALAPPDATA\Packages\Files_1y0xx7n9077q4\LocalState\settings\user_settings.json"
 if (Test-Path $files) {
@@ -122,6 +129,7 @@ $HerdrNames = @{
     'catppuccin' = @{ dark = 'catppuccin'; light = 'catppuccin-latte' }
     'rose-pine'  = @{ dark = 'rose-pine'; light = 'rose-pine-dawn' }
     'github'     = @{ dark = 'one-dark'; light = 'one-light' }
+    'kanagawa'   = @{ dark = 'kanagawa'; light = 'kanagawa-lotus' }
 }
 $HerdrCustom = @{
     'github' = @{
@@ -171,6 +179,7 @@ $HerdrApp = @{
     'catppuccin' = @{ dark = 'catppuccin-mocha'; light = 'catppuccin-latte' }
     'rose-pine'  = @{ dark = 'rose-pine'; light = 'rose-pine-dawn' }
     'github'     = @{ dark = 'github-dark'; light = 'github-light' }
+    'kanagawa'   = @{ dark = 'kanagawa-wave'; light = 'kanagawa-lotus' }
 }
 $happ = "$HOME\.config\herdr-app\settings.json"
 if (Test-Path $happ) {
@@ -213,7 +222,7 @@ if (Test-Path $warp) {
 Set-ContentIfChanged "$env:APPDATA\yazi\config\theme.toml" "[flavor]`ndark = `"$($t.yazi)`"`nlight = `"$($t.yazi)`"`n"
 
 # delta (git pager): git config includes ~/.config/git/theme, which picks a feature from
-# ~/.config/delta/{catppuccin,rose-pine,github}.gitconfig and the bat theme for syntax.
+# ~/.config/delta/{catppuccin,rose-pine,github,kanagawa}.gitconfig and the bat theme for syntax.
 Set-ContentIfChanged "$HOME\.config\git\theme" "[delta]`n`tfeatures = $($t.delta)`n`tsyntax-theme = $($t.bat)`n"
 
 # starship has no dark/light switch: render a copy of the config with the matching palette;

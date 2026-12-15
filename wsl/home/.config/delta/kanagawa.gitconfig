@@ -1,0 +1,39 @@
+# Kanagawa Wave / Lotus for delta, written from rebelot/kanagawa.nvim's palette (diff
+# backgrounds are its DiffAdd/DiffDelete colours).
+# ~/.config/git/theme (written by theme-sync) picks one with `features = kanagawa-wave` / `kanagawa-lotus`.
+
+[delta "kanagawa-wave"]
+	dark = true
+	file-style = "#7e9cd8" bold ul
+	file-decoration-style = "#54546d"
+	commit-decoration-style = "#54546d" bold box ul
+	hunk-header-decoration-style = "#54546d" box
+	hunk-header-style = line-number syntax bold
+	hunk-header-line-number-style = "#938aa9"
+	line-numbers-left-style = "#727169"
+	line-numbers-right-style = "#727169"
+	line-numbers-zero-style = "#727169"
+	line-numbers-minus-style = bold "#e46876"
+	line-numbers-plus-style = bold "#98bb6c"
+	minus-style = syntax "#43242b"
+	minus-emph-style = bold syntax "#6e2b35"
+	plus-style = syntax "#2b3328"
+	plus-emph-style = bold syntax "#3d5236"
+
+[delta "kanagawa-lotus"]
+	light = true
+	file-style = "#4d699b" bold ul
+	file-decoration-style = "#c9cbd1"
+	commit-decoration-style = "#c9cbd1" bold box ul
+	hunk-header-decoration-style = "#c9cbd1" box
+	hunk-header-style = line-number syntax bold
+	hunk-header-line-number-style = "#716e61"
+	line-numbers-left-style = "#8a8980"
+	line-numbers-right-style = "#8a8980"
+	line-numbers-zero-style = "#8a8980"
+	line-numbers-minus-style = bold "#c84053"
+	line-numbers-plus-style = bold "#6f894e"
+	minus-style = syntax "#e6c4b8"
+	minus-emph-style = bold syntax "#d9a594"
+	plus-style = syntax "#d0e0c6"
+	plus-emph-style = bold syntax "#b7d0ae"

@@ -1,0 +1,25 @@
+# Kanagawa Lotus (colours from rebelot/kanagawa.nvim)
+gui:
+  theme:
+    activeBorderColor:
+      - "#4d699b"
+      - bold
+    inactiveBorderColor:
+      - "#a09cac"
+    searchingActiveBorderColor:
+      - "#cc6d00"
+      - bold
+    optionsTextColor:
+      - "#4d699b"
+    selectedLineBgColor:
+      - "#e4d794"
+    cherryPickedCommitBgColor:
+      - "#c7d7e0"
+    cherryPickedCommitFgColor:
+      - "#4d699b"
+    unstagedChangesColor:
+      - "#c84053"
+    defaultFgColor:
+      - "#545464"
+  authorColors:
+    "*": "#624c83"

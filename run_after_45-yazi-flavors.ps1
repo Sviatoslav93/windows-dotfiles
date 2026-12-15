@@ -2,6 +2,7 @@
 # nothing once all are present.
 #   Catppuccin: yazi-rs/flavors via `ya pkg` (skipped quietly when yazi isn't on PATH yet,
 #               e.g. the apply that installed it: open a new shell and apply again).
+#   Kanagawa  : dangooddd/kanagawa (Wave) and muratoffalex/kanagawa-lotus via `ya pkg`.
 #   Rosé Pine : rose-pine/yazi keeps its flavors in a subfolder `ya pkg` can't address, so
 #               the two files of each are downloaded directly.
 $flavors = "$env:APPDATA\yazi\config\flavors"
@@ -23,12 +24,19 @@ foreach ($f in 'rose-pine', 'rose-pine-dawn') {
 }
 
 if (-not (Get-Command ya -ErrorAction SilentlyContinue)) {
-    Write-Host 'yazi-flavors: ya not found, skipping catppuccin'
+    Write-Host 'yazi-flavors: ya not found, skipping catppuccin and kanagawa'
     exit 0
 }
-foreach ($f in 'catppuccin-mocha', 'catppuccin-latte') {
+# flavor name -> `ya pkg` package
+$pkgs = [ordered]@{
+    'catppuccin-mocha' = 'yazi-rs/flavors:catppuccin-mocha'
+    'catppuccin-latte' = 'yazi-rs/flavors:catppuccin-latte'
+    'kanagawa'         = 'dangooddd/kanagawa'
+    'kanagawa-lotus'   = 'muratoffalex/kanagawa-lotus'
+}
+foreach ($f in $pkgs.Keys) {
     if (Test-Path "$flavors\$f.yazi") { continue }
     Write-Host "yazi-flavors: installing $f"
-    ya pkg add "yazi-rs/flavors:$f"
+    ya pkg add $pkgs[$f]
 }
 exit 0

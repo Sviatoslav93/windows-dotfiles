@@ -86,13 +86,23 @@ for f in rose-pine rose-pine-dawn; do
     "https://raw.githubusercontent.com/rose-pine/tm-theme/main/dist/$f.tmTheme"
   rebuild=1
 done
+# Kanagawa Wave from kanagawa.nvim; Lotus has no tmTheme of its own, so it comes from the
+# kanagawa-lotus yazi flavor
+for f in kanagawa=https://raw.githubusercontent.com/rebelot/kanagawa.nvim/master/extras/tmTheme/kanagawa.tmTheme \
+         kanagawa-lotus=https://raw.githubusercontent.com/muratoffalex/kanagawa-lotus.yazi/main/tmtheme.xml; do
+  [ -f "$themes/${f%%=*}.tmTheme" ] && continue
+  echo "==> bat theme ${f%%=*}"
+  curl -fsSL -o "$themes/${f%%=*}.tmTheme" "${f#*=}"
+  rebuild=1
+done
 [ -n "$rebuild" ] && bat cache --build >/dev/null
 
 # Flavors for yazi; theme.zsh points ~/.config/yazi/theme.toml at one of them
-for f in catppuccin-mocha catppuccin-latte; do
-  if [ ! -d "$HOME/.config/yazi/flavors/$f.yazi" ]; then
-    echo "==> yazi flavor $f"
-    "$bin/ya" pkg add "yazi-rs/flavors:$f"
+for f in catppuccin-mocha=yazi-rs/flavors:catppuccin-mocha catppuccin-latte=yazi-rs/flavors:catppuccin-latte \
+         kanagawa=dangooddd/kanagawa kanagawa-lotus=muratoffalex/kanagawa-lotus; do
+  if [ ! -d "$HOME/.config/yazi/flavors/${f%%=*}.yazi" ]; then
+    echo "==> yazi flavor ${f%%=*}"
+    "$bin/ya" pkg add "${f#*=}"
   fi
 done
 # rose-pine/yazi keeps its flavors in a subfolder `ya pkg` can't address: download directly
