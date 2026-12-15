@@ -4,7 +4,7 @@ scan_timeout = 100  # ms; default 30 is too short on big dirs / Defender
 
 format = """
 [$directory]($directory_style)\
-([\\[$git_branch$git_status\\]](bold fg:mauve) )\
+([\\[$git_branch$git_status\\]](fg:peach) )\
 $c\
 $rust\
 $golang\
@@ -27,9 +27,9 @@ transient = ""
 rtransient = ""
 
 [directory]
-style = "bold fg:lavender"
+style = "fg:blue"
 format = '[\[ $path\]]($style) '
-truncation_length = 4
+truncation_length = 3
 truncation_symbol = "…/"
 
 [git_branch]
@@ -109,13 +109,12 @@ format = '[\[$symbol$version\]]($style) '
 
 [character]
 disabled = false
-# cat-and-arrow prompt from https://github.com/catppuccin/starship
-success_symbol = '[[󰄛](green) ❯](peach)'
-error_symbol = '[[󰄛](red) ❯](peach)'
-vimcmd_symbol = '[󰄛 ❮](subtext1)'
-vimcmd_replace_one_symbol = '[󰄛 ❮](lavender)'
-vimcmd_replace_symbol = '[󰄛 ❮](lavender)'
-vimcmd_visual_symbol = '[󰄛 ❮](yellow)'
+success_symbol = '[\$](bold fg:mauve)'
+error_symbol = '[\$](bold fg:red)'
+vimcmd_symbol = '[\$](bold fg:mauve)'
+vimcmd_replace_one_symbol = '[\$](bold fg:mauve)'
+vimcmd_replace_symbol = '[\$](bold fg:mauve)'
+vimcmd_visual_symbol = '[\$](bold fg:mauve)'
 
 [palettes.kanagawa]
 rosewater = "#c8c093"
