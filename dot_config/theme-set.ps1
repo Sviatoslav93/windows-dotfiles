@@ -1,12 +1,13 @@
 # theme-set: change the dark/light mode or the theme, then re-sync the apps.
 #
 #   theme-set.ps1                      print "<theme> <mode>"
-#   theme-set.ps1 dark|light|toggle    flip the Windows app mode (AppsUseLightTheme)
+#   theme-set.ps1 dark|light|toggle    flip the Windows mode (apps and system: taskbar, Start)
 #   theme-set.ps1 catppuccin|rose-pine|github|kanagawa|vesper choose the theme (HKCU\Software\dotfiles\Theme)
 #
 # Used by the `theme` function in the PowerShell profile and in WSL zsh (via pwsh.exe), so
-# both sides share one implementation. Only the app mode changes; the taskbar/system mode
-# (SystemUsesLightTheme) is left alone.
+# both sides share one implementation. The app mode (AppsUseLightTheme) is what the apps and
+# theme-sync read; the system mode (SystemUsesLightTheme: taskbar, Start, Action Center) is
+# set to match, as the Settings app's "Choose your mode" does.
 param([ValidateSet('dark', 'light', 'toggle', 'catppuccin', 'rose-pine', 'github', 'kanagawa', 'vesper')][string]$Arg)
 
 $personalize = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
@@ -16,6 +17,7 @@ switch ($Arg) {
         $isLight = (Get-ItemProperty $personalize -Name AppsUseLightTheme -ErrorAction SilentlyContinue).AppsUseLightTheme -eq 1
         $light = switch ($Arg) { 'dark' { $false } 'light' { $true } 'toggle' { -not $isLight } }
         Set-ItemProperty $personalize -Name AppsUseLightTheme -Value ([int]$light) -Type DWord
+        Set-ItemProperty $personalize -Name SystemUsesLightTheme -Value ([int]$light) -Type DWord
         # Writing the value alone doesn't notify anyone; this is what Settings broadcasts, so
         # Windows Terminal, Explorer and other apps switch right away.
         if (-not ('DotfilesTheme.Native' -as [type])) {
