@@ -6,8 +6,9 @@
 # Writes the files lazygit, delta, yazi, zellij and starship read, and exports BAT_THEME
 # and DOTFILES_THEME (nvim). Windows Terminal follows Windows on its own.
 #
-# `theme dark|light|toggle` / `theme catppuccin|rose-pine|github|kanagawa|vesper` changes it (on Windows too);
-# `theme` prints the current one.
+# `theme catppuccin|rose-pine|github|kanagawa|vesper` changes it (on Windows too); `theme` prints
+# the current one. The mode is switched in Windows (PowerToys Light Switch); open shells pick
+# it up with `theme`.
 
 _theme_sync() {
     local mode=dark theme=catppuccin
@@ -80,7 +81,7 @@ light = \"$yazi\""
     print -r -- "$theme $mode"
 }
 
-# Change mode/theme through the Windows helper (registry + broadcast + Windows-side sync),
+# Change the theme through the Windows helper (registry + Windows-side sync),
 # then re-sync this shell.
 theme() {
     if [[ -n $1 ]]; then
