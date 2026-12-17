@@ -19,6 +19,7 @@ Linux dotfiles (github.com/Sviatoslav93/dotfiles); the starship, git and Alacrit
 | Claude Code | `dot_claude/settings.json` | `~/.claude/settings.json` |
 | Apps | `winget/packages.json` | installed by `run_onchange_before_10-winget.ps1.tmpl` |
 | Windows settings | `run_onchange_after_30-windows-settings.ps1` | Explorer options, Developer Mode |
+| Mouse cursors | `run_onchange_after_35-cursors.ps1` | Bibata Modern: Classic (black) in light mode, Ice (white) in dark mode |
 | WSL config | `dot_wslconfig` | `~/.wslconfig` |
 | WSL | `run_after_40-wsl.ps1` | installs WSL 2 + Ubuntu (admin) |
 | WSL Linux configs | `wsl/home/` | `~` inside Ubuntu, via `wsl/setup.sh` |

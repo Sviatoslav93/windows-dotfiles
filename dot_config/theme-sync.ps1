@@ -244,6 +244,36 @@ if (Test-Path $starship) {
     Set-ContentIfChanged "$HOME\.cache\starship\starship.toml" $text
 }
 
+# Mouse cursors (Bibata, installed by run_onchange_after_35-cursors): black Classic in light
+# mode, white Ice in dark mode, so the pointer contrasts with the page. Same for every theme.
+# Rewritten only when the scheme name changes, since reloading cursors makes them blink.
+$cursorSet = @{ light = 'Bibata-Modern-Classic'; dark = 'Bibata-Modern-Ice' }[$Mode]
+$cursorDir = "$env:LOCALAPPDATA\Cursors\$cursorSet"
+$cursors = 'HKCU:\Control Panel\Cursors'
+if ((Test-Path "$cursorDir\Pointer.cur") -and (Get-ItemProperty $cursors).'(default)' -ne $cursorSet) {
+    # Windows role -> file; the order is the one a scheme string under Cursors\Schemes uses.
+    $roles = [ordered]@{
+        Arrow = 'Pointer.cur'; Help = 'Help.cur'; AppStarting = 'Work.ani'; Wait = 'Busy.ani'
+        Crosshair = 'Cross.cur'; IBeam = 'Text.cur'; NWPen = 'Handwriting.cur'; No = 'Unavailable.cur'
+        SizeNS = 'Vert.cur'; SizeWE = 'Horz.cur'; SizeNWSE = 'Dgn1.cur'; SizeNESW = 'Dgn2.cur'
+        SizeAll = 'Move.cur'; UpArrow = 'Alternate.cur'; Hand = 'Link.cur'; Pin = 'Pin.cur'; Person = 'Person.cur'
+    }
+    $paths = foreach ($r in $roles.Keys) {
+        $p = "%LOCALAPPDATA%\Cursors\$cursorSet\$($roles[$r])"   # REG_EXPAND_SZ, like the built-in schemes
+        Set-ItemProperty $cursors -Name $r -Value $p -Type ExpandString
+        $p
+    }
+    Set-ItemProperty $cursors -Name '(default)' -Value $cursorSet
+    Set-ItemProperty $cursors -Name 'Scheme Source' -Value 1 -Type DWord   # 1 = user scheme
+    if (-not (Test-Path "$cursors\Schemes")) { New-Item "$cursors\Schemes" | Out-Null }
+    Set-ItemProperty "$cursors\Schemes" -Name $cursorSet -Value ($paths -join ',') -Type ExpandString
+    # SPI_SETCURSORS with SPIF_SENDCHANGE: reload the cursors now.
+    if (-not ('DotfilesCursors.Native' -as [type])) {
+        Add-Type -Namespace DotfilesCursors -Name Native -MemberDefinition '[DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint b, IntPtr c, uint d);'
+    }
+    [DotfilesCursors.Native]::SystemParametersInfo(0x57, 0, [IntPtr]::Zero, 2) | Out-Null
+}
+
 # For the calling shell (the profile runs this script in-process) and the programs it starts.
 $env:DOTFILES_THEME = $Theme
 $env:BAT_THEME = $t.bat
